@@ -218,15 +218,27 @@
     const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Sending…";
     let ok = false, serverMsg = "";
     try {
-      const res = await fetch("https://formsubmit.co/ajax/" + B.email, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(Object.assign({
-          _subject: (PAGE === "notary" ? "New notary request: " : PAGE === "career" ? "New career services request: " : "New design request: ") + fields.Name + " (" + r.s.name + ", " + fields["Preferred date"] + ")",
-          _template: "table",
-          _replyto: $("fEmail").value || undefined
-        }, fields))
-      });
+      const subject = (PAGE === "notary" ? "New notary request: " : PAGE === "career" ? "New career services request: " : "New design request: ") + fields.Name + " (" + r.s.name + ", " + fields["Preferred date"] + ")";
+      const res = B.web3formsKey
+        ? await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(Object.assign({
+              access_key: B.web3formsKey,
+              subject: subject,
+              from_name: "Notary by Judee website",
+              replyto: $("fEmail").value || undefined
+            }, fields))
+          })
+        : await fetch("https://formsubmit.co/ajax/" + B.email, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(Object.assign({
+              _subject: subject,
+              _template: "table",
+              _replyto: $("fEmail").value || undefined
+            }, fields))
+          });
       const data = await res.json().catch(() => ({}));
       ok = res.ok && String(data.success) !== "false";
       serverMsg = data.message || ("HTTP " + res.status);

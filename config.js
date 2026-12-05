@@ -9,6 +9,10 @@ const BUSINESS = {
   email:      "NotarybyJudee@gmail.com",
   hours:      ["Weekends: 5am–11am and 5pm–8pm", "Weekday evenings: by request"],
   commission: "Florida Commissioned Notary Public",
+  // REQUEST FORM DELIVERY: paste your Web3Forms access key between the quotes
+  // (get it free at web3forms.com, it arrives by email). Leave "" to use FormSubmit instead.
+  web3formsKey: "",
+
   stampFee:   10,     // Florida maximum per notarial act
   ronFee:     25,     // Florida maximum per online notarization
 
