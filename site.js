@@ -1,0 +1,238 @@
+(function(){
+  const B = BUSINESS;
+  const money = n => "$" + Number(n).toLocaleString();
+  const digits = B.phone.replace(/\D/g,"");
+  const telHref = "tel:+1" + digits;
+  const $ = id => document.getElementById(id);
+  const has = id => !!$(id);
+  const PAGE = document.body.dataset.page || "notary";   // "notary" | "career" | "design"
+  const inPage = s => PAGE === "notary" ? (!s.career || s.cat === "notary" || s.id === "other")
+                    : PAGE === "career" ? ((s.career && !s.group) || s.cat === "career")
+                    : (s.group === "design" || s.cat === "design");
+
+  // Old links like /#career or /#design now live on their own pages
+  if (PAGE === "notary" && location.hash === "#career") location.replace("resumes/");
+  if (PAGE === "notary" && location.hash === "#design") location.replace("design/");
+
+  document.querySelectorAll("[data-b]").forEach(el => el.textContent = B[el.dataset.b] || "");
+  document.querySelectorAll(".callLink").forEach(a => a.href = telHref);
+  if (has("callBtn")) $("callBtn").href = telHref;
+  $("phoneLink").href = telHref; $("phoneLink").textContent = B.phone;
+  $("emailLink").href = "mailto:" + B.email; $("emailLink").textContent = B.email;
+  $("footHours").innerHTML = B.hours.join("<br>");
+  if (has("facilityCall")) $("facilityCall").href = telHref;
+  if (has("facilityEmail")) $("facilityEmail").href = "mailto:" + B.email + "?subject=" + encodeURIComponent("Facility notary partnership")
+    + "&body=" + encodeURIComponent("Facility name:\nYour name & role:\nPhone:\nAbout how many notarizations per month:\nQuestions:");
+  const P = B.profiles || {};
+  const plinks = [["snapdocs","Snapdocs profile"],["signingAgent","SigningAgent.com profile"],["mobileNotaryNet","MobileNotaryNet"],["notaryNearMe","NotaryNearMe"],["proof","Proof"]]
+    .filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
+  const rv = [["yelp","Yelp"],["thumbtack","Thumbtack"]].filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
+  if (rv.length && has("footLinks")) $("footLinks").innerHTML = "Reviews: " + rv.join(" · ");
+  if (plinks.length && has("profileLinks")) $("profileLinks").innerHTML = '<a href="#book">Send a signing order →</a><br>Verified on: ' + plinks.join(" · ");
+  const D = B.deposit || {};
+  const pays = [["square","Pay by card (Square)"],["paypal","PayPal"],["cashapp","Cash App"],["venmo","Venmo"]].filter(([k]) => D[k]);
+  if (pays.length && has("deposit")) {
+    $("deposit").classList.remove("hidden");
+    $("payButtons").innerHTML = pays.map(([k,t],i) => `<a class="btn${i ? " ghost" : ""}" href="${D[k]}" target="_blank" rel="noopener">${t}</a>`).join("");
+    $("payNote").innerHTML = `Suggested deposit: <strong>${money(D.amount)}</strong>. Put your name and appointment date in the payment note.`
+      + (D.zelle ? ` Zelle: send to ${D.zelle}.` : "")
+      + " Deposits are refunded if you cancel at least 2 hours ahead.";
+  }
+  if (has("faqHours")) $("faqHours").textContent = B.hours.join(" · ") + ". Other times may be possible; just ask.";
+
+  // Pricing cards
+  if (has("priceGrid")) $("priceGrid").innerHTML = B.services.filter(s => !s.career).map(s => `
+    <div class="card${s.featured ? " featured" : ""}">
+      <h3>${s.name}</h3>
+      <div class="price">${money(s.price)} <small>${s.per}</small></div>
+      <p>${s.desc}</p>
+    </div>`).join("");
+
+  if (has("careerGrid")) $("careerGrid").innerHTML = B.services.filter(s => s.career && !s.group).map(s => `
+    <div class="card${s.featured ? " featured" : ""}">
+      <h3>${s.name}</h3>
+      <div class="price">${s.per === "starting at" ? "<small>from</small> " : ""}${money(s.price)} <small>${s.per === "starting at" ? "" : s.per}</small></div>
+      <p>${s.desc}</p>
+      <p style="margin-top:10px"><a href="#book" data-svc="${s.id}" class="pickSvc">Request this →</a></p>
+    </div>`).join("");
+  if (has("designGrid")) $("designGrid").innerHTML = B.services.filter(s => s.group === "design").map(s => `
+    <div class="card${s.featured ? " featured" : ""}">
+      <h3>${s.name}</h3>
+      <div class="price">${s.per === "starting at" ? "<small>from</small> " : ""}${money(s.price)} <small>${s.per === "starting at" ? "" : s.per}</small></div>
+      <p>${s.desc}</p>
+      <p style="margin-top:10px"><a href="#book" data-svc="${s.id}" class="pickSvc">Request this →</a></p>
+    </div>`).join("");
+  const askCard = id => { const q = B.services.find(x => x.id === id); return `
+    <div class="card ask">
+      <h3>Something else?</h3>
+      <div class="price"><small>Custom quote</small></div>
+      <p>${q.desc}</p>
+      <p style="margin-top:10px"><a href="#book" data-svc="${q.id}" class="pickSvc">Ask me about it →</a></p>
+    </div>`; };
+  if (has("priceGrid")) $("priceGrid").insertAdjacentHTML("beforeend", askCard("n-other"));
+  if (has("careerGrid")) $("careerGrid").insertAdjacentHTML("beforeend", askCard("c-other"));
+  if (has("designGrid")) $("designGrid").insertAdjacentHTML("beforeend", askCard("d-other"));
+  if (has("zoneTable")) $("zoneTable").innerHTML = "<tr><th>Zone</th><th>Areas include</th><th>Fee</th></tr>" +
+    B.zones.map(z => `<tr><td>${z.name}</td><td class="muted">${z.places}</td><td class="amt">${money(z.fee)}</td></tr>`).join("");
+
+  if (has("extraTable")) $("extraTable").innerHTML = "<tr><th>Item</th><th>Details</th><th>Fee</th></tr>" +
+    `<tr><td>Witness</td><td class="muted">I bring a witness for wills, deeds and other documents that need one.</td><td class="amt">${money(B.witnessFee)} each</td></tr>` +
+    B.extras.map(x => `<tr><td>${x.name}</td><td class="muted">${x.desc}</td><td class="amt">${money(x.fee)}</td></tr>`).join("");
+
+  // Request form
+  $("bookingArea").innerHTML = `
+    <form id="reqForm">
+      <div class="row">
+        <div><label for="fName">Full name</label><input id="fName" autocomplete="name" required></div>
+        <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div><label for="fEmail">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="fEmail" type="email" autocomplete="email"></div>
+      <input type="text" id="fHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <div class="row">
+        <div><label for="fSvc">Service</label><select id="fSvc">${B.services.filter(inPage).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</select></div>
+        <div id="stampsBox"><label for="fStamps">Number of notarized signatures</label><input id="fStamps" type="number" min="1" value="1"></div>
+      </div>
+      <div id="zoneBox"><label for="fZone">Where should I meet you?</label>
+        <select id="fZone">${B.zones.map((z,i) => `<option value="${i}">${z.name}: ${z.places.split(",").slice(0,3).join(",")}…</option>`).join("")}</select></div>
+      <div id="whereBox"><label for="fWhere">Address or city</label><input id="fWhere" placeholder="Street address, or city if you're not sure yet"></div>
+      <div class="row">
+        <div><label for="fDate">${PAGE === "notary" ? "Preferred date" : "Best day for a call"}</label><input id="fDate" type="date" required></div>
+        <div><label for="fTime">Preferred time</label>
+          <select id="fTime">
+            <option>${PAGE === "notary" ? "Weekend morning (5am–11am)" : "Morning"}</option>
+            <option>${PAGE === "notary" ? "Weekend evening (5pm–8pm)" : "Afternoon"}</option>
+            <option>${PAGE === "notary" ? "Weekday evening (by request)" : "Evening"}</option>
+            <option>Other time (I'll explain in notes)</option>
+          </select></div>
+      </div>
+      <div id="notaryOnly" style="display:grid;gap:14px">
+      <div class="row">
+        <div><label for="fWit">Witnesses I should bring</label>
+          <select id="fWit"><option value="0">None</option><option value="1">1 witness</option><option value="2">2 witnesses</option></select></div>
+        <div></div>
+      </div>
+      <fieldset><legend>Extras</legend>
+        ${B.extras.map(x => `<label class="check"><input type="checkbox" value="${x.id}" class="xtra"> ${x.name} (+${money(x.fee)})</label>`).join("")}
+      </fieldset>
+      </div>
+      <div><label for="fNotes">${PAGE === "notary" ? "Document type &amp; notes" : PAGE === "career" ? "Tell me about your goals" : "Tell me about your event or project"}</label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers, at a nursing home"></textarea></div>
+      <div class="estimate">Estimated total: <strong id="est">$0</strong><ul id="estList"></ul></div>
+      <div class="sendrow">
+        <button class="btn" type="submit" id="sendBtn">Send my request</button>
+      </div>
+      <p class="note" id="sendRowNote" style="color:var(--coral)"></p>
+      <p class="note">Your information is used only to schedule and complete your appointment. It is never sold or shared. Your request isn't booked until I confirm. Final price is confirmed before the appointment.</p>
+    </form>`;
+
+  function calc(){
+    const s = B.services.find(x => x.id === $("fSvc").value);
+    const z = B.zones[$("fZone").value];
+    const stamps = Math.max(1, parseInt($("fStamps").value) || 1);
+    const wit = +$("fWit").value;
+    const lines = [];
+
+    const career = !!s.career;
+    $("fNotes").placeholder = s.hint || "e.g. Power of attorney, 2 signers, at a nursing home";
+    $("fNotes").required = !!s.quote;
+    $("notaryOnly").classList.toggle("hidden", career);
+    if (career) {
+      $("stampsBox").classList.add("hidden"); $("zoneBox").classList.add("hidden"); $("whereBox").classList.add("hidden");
+      if (s.quote) {
+        $("est").textContent = "Custom quote";
+        $("estList").innerHTML = "<li>Tell me what you need in the notes and I'll send you a price.</li>";
+        return { s, z, stamps, wit: 0, lines: [], total: 0, quote: true };
+      }
+      const cl = [[s.name + (s.per === "starting at" ? " (starting price)" : ""), s.price]];
+      $("est").textContent = money(s.price);
+      $("estList").innerHTML = cl.map(l => `<li>${l[0]}: ${money(l[1])}</li>`).join("");
+      return { s, z, stamps, wit: 0, lines: cl, total: s.price };
+    }
+    $("whereBox").classList.remove("hidden");
+    const needsStamps = ["meet","mobile","ron"].includes(s.id);
+    $("stampsBox").classList.toggle("hidden", !needsStamps);
+    $("zoneBox").classList.toggle("hidden", s.id === "meet" || s.id === "ron");
+
+    if (s.id !== "mobile") lines.push([s.name, s.price]);
+    if (s.id === "meet")   lines[0] = [`${stamps} notarized signature${stamps>1?"s":""} × ${money(B.stampFee)}`, B.stampFee * stamps];
+    if (s.id === "mobile") {
+      lines.push([`Travel, ${z.name}`, z.fee]);
+      lines.push([`${stamps} notarized signature${stamps>1?"s":""} × ${money(B.stampFee)}`, B.stampFee * stamps]);
+    }
+    if (s.id === "ron")    lines[0] = [`${stamps} online notarization${stamps>1?"s":""} × ${money(B.ronFee)}`, B.ronFee * stamps];
+    if (s.id === "wedding") lines.push([`Travel, ${z.name}`, z.fee]);
+    if (s.id === "loan" && +$("fZone").value >= 2) lines.push([`Travel, ${z.name}`, z.fee]);
+    if (wit) lines.push([`${wit} witness${wit>1?"es":""} × ${money(B.witnessFee)}`, B.witnessFee * wit]);
+    document.querySelectorAll(".xtra:checked").forEach(c => {
+      const x = B.extras.find(e => e.id === c.value);
+      if (!(s.id === "loan" && x.id === "print")) lines.push([x.name, x.fee]);
+    });
+
+    const total = lines.reduce((t,l) => t + l[1], 0);
+    $("est").textContent = money(total);
+    $("estList").innerHTML = lines.map(l => `<li>${l[0]}: ${money(l[1])}</li>`).join("");
+    return { s, z, stamps, wit, lines, total };
+  }
+  document.querySelectorAll(".pickSvc").forEach(a => a.addEventListener("click", () => { $("fSvc").value = a.dataset.svc; calc(); }));
+  $("reqForm").addEventListener("input", calc);
+  $("reqForm").addEventListener("change", calc);
+  calc();
+
+  $("reqForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("fHoney").value) return;               // spam bots fill hidden fields
+    const r = calc();
+    const extras = [...document.querySelectorAll(".xtra:checked")].map(c => B.extras.find(x => x.id === c.value).name);
+    const fields = {
+      "Name": $("fName").value,
+      "Phone": $("fPhone").value,
+      "Email": $("fEmail").value || "(not given)",
+      "Service": r.s.name,
+      "Notarized signatures": ["meet","mobile","ron"].includes(r.s.id) ? r.stamps : "n/a",
+      "Travel zone": (!["meet","ron"].includes(r.s.id) && !r.s.career) ? r.z.name : "n/a",
+      "Address / city": r.s.career ? "n/a" : $("fWhere").value,
+      "Preferred date": $("fDate").value,
+      "From page": PAGE === "notary" ? "Notary" : PAGE === "career" ? "Resumes & career" : "Design",
+      "Preferred time": $("fTime").value,
+      "Witnesses": r.s.career ? "n/a" : r.wit,
+      "Extras": r.s.career ? "none" : (extras.join(", ") || "none"),
+      "Notes": $("fNotes").value,
+      "Estimated total": r.quote ? "Custom quote needed" : money(r.total)
+    };
+    const textBody = "Hi Judee, I just sent an appointment request on your website.\n"
+      + Object.entries(fields).filter(([k,v]) => v !== "n/a" && v !== "none" && v !== "").map(([k,v]) => k + ": " + v).join("\n");
+    const smsHref = "sms:+1" + digits + "?&body=" + encodeURIComponent(textBody);
+
+    const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Sending…";
+    let ok = false;
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + B.email, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(Object.assign({
+          _subject: (PAGE === "notary" ? "New notary request: " : PAGE === "career" ? "New career services request: " : "New design request: ") + fields.Name + " (" + r.s.name + ", " + fields["Preferred date"] + ")",
+          _template: "table",
+          _replyto: $("fEmail").value || undefined
+        }, fields))
+      });
+      const data = await res.json().catch(() => ({}));
+      ok = res.ok && String(data.success) !== "false";
+    } catch (err) { ok = false; }
+
+    if (ok) {
+      $("bookingArea").innerHTML = `
+        <div class="card" style="max-width:640px">
+          <span class="kicker">Got it, thank you!</span>
+          <h3 style="font-size:1.4rem;margin:6px 0 10px">Your request was sent to Judee</h3>
+          <p>I'll reach out as soon as I can to confirm your time and total. For the fastest reply, send me a quick text too. It's already written for you.</p>
+          <div class="sendrow" style="margin-top:18px">
+            <a class="btn" href="${smsHref}">Text Judee now</a>
+            <a class="btn ghost" href="${telHref}">Call ${B.phone}</a>
+          </div>
+        </div>`;
+    } else {
+      btn.disabled = false; btn.textContent = "Send my request";
+      const mailHref = "mailto:" + B.email + "?subject=" + encodeURIComponent("Appointment request – " + fields.Name) + "&body=" + encodeURIComponent(textBody);
+      $("sendRowNote").innerHTML = `Hmm, that didn't go through. Please send it another way: <a href="${smsHref}">text me</a> or <a href="${mailHref}">email me</a>, both pre-written for you.`;
+    }
+  });
+})();
