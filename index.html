@@ -464,6 +464,8 @@ const BUSINESS = {
         <div><label for="fName">Full name</label><input id="fName" autocomplete="name" required></div>
         <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" autocomplete="tel" required></div>
       </div>
+      <div><label for="fEmail">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="fEmail" type="email" autocomplete="email"></div>
+      <input type="text" id="fHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="row">
         <div><label for="fSvc">Service</label><select id="fSvc">${B.services.map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</select></div>
         <div id="stampsBox"><label for="fStamps">Number of notarized signatures</label><input id="fStamps" type="number" min="1" value="1"></div>
@@ -492,9 +494,9 @@ const BUSINESS = {
       <div><label for="fNotes">Document type &amp; notes</label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers, at a nursing home"></textarea></div>
       <div class="estimate">Estimated total: <strong id="est">$0</strong><ul id="estList"></ul></div>
       <div class="sendrow">
-        <button class="btn" type="submit" data-via="email">Send request by email</button>
-        <button class="btn ghost" type="submit" data-via="text">Send request by text</button>
+        <button class="btn" type="submit" id="sendBtn">Send my request</button>
       </div>
+      <p class="note" id="sendRowNote" style="color:var(--coral)"></p>
       <p class="note">Your request isn't booked until I confirm. Final price is confirmed before the appointment.</p>
     </form>`;
 
@@ -533,31 +535,61 @@ const BUSINESS = {
   $("reqForm").addEventListener("change", calc);
   calc();
 
-  $("reqForm").addEventListener("submit", e => {
+  $("reqForm").addEventListener("submit", async e => {
     e.preventDefault();
-    const via = (e.submitter && e.submitter.dataset.via) || "email";
+    if ($("fHoney").value) return;               // spam bots fill hidden fields
     const r = calc();
     const extras = [...document.querySelectorAll(".xtra:checked")].map(c => B.extras.find(x => x.id === c.value).name);
-    const body = [
-      "New appointment request",
-      "Name: " + $("fName").value,
-      "Phone: " + $("fPhone").value,
-      "Service: " + r.s.name,
-      ["meet","mobile","ron"].includes(r.s.id) ? "Notarized signatures: " + r.stamps : "",
-      !["meet","ron"].includes(r.s.id) ? "Area: " + r.z.name : "",
-      "Address/city: " + $("fWhere").value,
-      "Date: " + $("fDate").value + " | " + $("fTime").value,
-      "Witnesses: " + r.wit,
-      extras.length ? "Extras: " + extras.join(", ") : "",
-      "Notes: " + $("fNotes").value,
-      "Estimated total: " + money(r.total)
-    ].filter(Boolean).join("\n");
+    const fields = {
+      "Name": $("fName").value,
+      "Phone": $("fPhone").value,
+      "Email": $("fEmail").value || "(not given)",
+      "Service": r.s.name,
+      "Notarized signatures": ["meet","mobile","ron"].includes(r.s.id) ? r.stamps : "n/a",
+      "Travel zone": !["meet","ron"].includes(r.s.id) ? r.z.name : "n/a",
+      "Address / city": $("fWhere").value,
+      "Preferred date": $("fDate").value,
+      "Preferred time": $("fTime").value,
+      "Witnesses": r.wit,
+      "Extras": extras.join(", ") || "none",
+      "Notes": $("fNotes").value,
+      "Estimated total": money(r.total)
+    };
+    const textBody = "Hi Judee, I just sent an appointment request on your website.\n"
+      + Object.entries(fields).filter(([k,v]) => v !== "n/a" && v !== "none" && v !== "").map(([k,v]) => k + ": " + v).join("\n");
+    const smsHref = "sms:+1" + digits + "?&body=" + encodeURIComponent(textBody);
 
-    if (via === "text") {
-      location.href = "sms:+1" + digits + "?&body=" + encodeURIComponent(body);
+    const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Sending…";
+    let ok = false;
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/" + B.email, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(Object.assign({
+          _subject: "New appointment request: " + fields.Name + " (" + r.s.name + ", " + fields["Preferred date"] + ")",
+          _template: "table",
+          _replyto: $("fEmail").value || undefined
+        }, fields))
+      });
+      const data = await res.json().catch(() => ({}));
+      ok = res.ok && String(data.success) !== "false";
+    } catch (err) { ok = false; }
+
+    if (ok) {
+      $("bookingArea").innerHTML = `
+        <div class="card" style="max-width:640px">
+          <span class="kicker">Got it, thank you!</span>
+          <h3 style="font-size:1.4rem;margin:6px 0 10px">Your request was sent to Judee</h3>
+          <p>I'll reach out as soon as I can to confirm your time and total. For the fastest reply, send me a quick text too. It's already written for you.</p>
+          <div class="sendrow" style="margin-top:18px">
+            <a class="btn" href="${smsHref}">Text Judee now</a>
+            <a class="btn ghost" href="${telHref}">Call ${B.phone}</a>
+          </div>
+        </div>`;
     } else {
-      location.href = "mailto:" + B.email + "?subject=" + encodeURIComponent("Appointment request – " + $("fName").value)
-                    + "&body=" + encodeURIComponent(body);
+      btn.disabled = false; btn.textContent = "Send my request";
+      const mailHref = "mailto:" + B.email + "?subject=" + encodeURIComponent("Appointment request – " + fields.Name) + "&body=" + encodeURIComponent(textBody);
+      $("sendRowNote").innerHTML = `Hmm, that didn't go through. Please send it another way: <a href="${smsHref}">text me</a> or <a href="${mailHref}">email me</a>, both pre-written for you.`;
     }
   });
 })();
