@@ -7,7 +7,7 @@ const BUSINESS = {
   area:       "Based in Fort Lauderdale (33314), serving all of Broward and Palm Beach County",
   phone:      "954-881-5344",
   email:      "NotarybyJudee@gmail.com",
-  hours:      ["Weekends: 5am–11am and 5pm–8pm", "Weekday evenings: by request"],
+  hours:      ["Weekday evenings: 7pm–9pm", "Weekends: 8am–8pm", "Other times by request"],
   commission: "Florida Commissioned Notary Public",
   // REQUEST FORM DELIVERY: paste your Web3Forms access key between the quotes
   // (get it free at web3forms.com, it arrives by email). Leave "" to use FormSubmit instead.
@@ -25,6 +25,7 @@ const BUSINESS = {
     thumbtack:    "https://www.thumbtack.com/fl/fort-lauderdale/notary-public/notarybyjudee/service/573778643316006946",
     mobileNotaryNet: "https://mobilenotarynet.com/notary/fort-lauderdale-fl/judee-bathard",
     notaryNearMe: "https://www.notarynearme.com/notaries/florida/fort-lauderdale/33314/judee-bathard",
+    googleReview: "https://g.page/r/CcVnLWhyiinZEAE/review",   // link that opens the Google review form
     proof:        ""    // optional: a Proof page or invite link, if you have one
   },
 

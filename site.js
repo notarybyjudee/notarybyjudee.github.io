@@ -28,6 +28,7 @@
     .filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
   const rv = [["yelp","Yelp"],["thumbtack","Thumbtack"]].filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
   if (rv.length && has("footLinks")) $("footLinks").innerHTML = "Reviews: " + rv.join(" · ");
+  if (P.googleReview && has("footLinks")) $("footLinks").innerHTML += `<br><a class="review-link" href="${P.googleReview}" target="_blank" rel="noopener">★ Leave a Google review</a>`;
   if (plinks.length && has("profileLinks")) $("profileLinks").innerHTML = '<a href="#book">Send a signing order →</a><br>Verified on: ' + plinks.join(" · ");
   const D = B.deposit || {};
   const pays = [["square","Pay by card (Square)"],["paypal","PayPal"],["cashapp","Cash App"],["venmo","Venmo"]].filter(([k]) => D[k]);
@@ -104,9 +105,9 @@
         <div><label for="fDate">${PAGE === "notary" ? "Preferred date" : "Best day for a call"} <span class="req" aria-hidden="true">*</span></label><input id="fDate" aria-required="true" type="date" required></div>
         <div><label for="fTime">Preferred time</label>
           <select id="fTime">
-            <option>${PAGE === "notary" ? "Weekend morning (5am–11am)" : "Morning"}</option>
-            <option>${PAGE === "notary" ? "Weekend evening (5pm–8pm)" : "Afternoon"}</option>
-            <option>${PAGE === "notary" ? "Weekday evening (by request)" : "Evening"}</option>
+            <option>${PAGE === "notary" ? "Weekday evening (7pm–9pm)" : "Morning"}</option>
+            <option>${PAGE === "notary" ? "Weekend morning" : "Afternoon"}</option>
+            <option>${PAGE === "notary" ? "Weekend afternoon or evening" : "Evening"}</option>
             <option>Other time (I'll explain in notes)</option>
           </select></div>
       </div>
@@ -126,6 +127,7 @@
         <button class="btn" type="submit" id="sendBtn">Send my request</button>
       </div>
       <p class="note" id="sendRowNote" style="color:var(--coral)"></p>
+      <p class="note privacy">Your details are only used to reply to your request. They are never sold or shared.</p>
       <p class="note">Your information is used only to schedule and complete your appointment. It is never sold or shared. Your request isn't booked until I confirm. Final price is confirmed before the appointment.</p>
     </form>`;
 
