@@ -58,7 +58,8 @@
   "https://notary.snapdocs.com/notary-public/florida/fort-lauderdale/judee-bathard",
   "https://www.yelp.com/biz/notary-by-judee-davie",
   "https://www.thumbtack.com/fl/fort-lauderdale/notary-public/notarybyjudee/service/573778643316006946",
-  "https://mobilenotarynet.com/notary/fort-lauderdale-fl/judee-bathard"
+  "https://mobilenotarynet.com/notary/fort-lauderdale-fl/judee-bathard",
+  "https://www.notarynearme.com/notaries/florida/fort-lauderdale/33314/judee-bathard"
  ]
 }
 </script>
@@ -167,6 +168,7 @@ const BUSINESS = {
     yelp:         "https://www.yelp.com/biz/notary-by-judee-davie",
     thumbtack:    "https://www.thumbtack.com/fl/fort-lauderdale/notary-public/notarybyjudee/service/573778643316006946",
     mobileNotaryNet: "https://mobilenotarynet.com/notary/fort-lauderdale-fl/judee-bathard",
+    notaryNearMe: "https://www.notarynearme.com/notaries/florida/fort-lauderdale/33314/judee-bathard",
     proof:        ""    // optional: a Proof page or invite link, if you have one
   },
 
@@ -356,7 +358,7 @@ const BUSINESS = {
   $("facilityEmail").href = "mailto:" + B.email + "?subject=" + encodeURIComponent("Facility notary partnership")
     + "&body=" + encodeURIComponent("Facility name:\nYour name & role:\nPhone:\nAbout how many notarizations per month:\nQuestions:");
   const P = B.profiles || {};
-  const plinks = [["snapdocs","Snapdocs profile"],["signingAgent","SigningAgent.com profile"],["mobileNotaryNet","MobileNotaryNet"],["proof","Proof"]]
+  const plinks = [["snapdocs","Snapdocs profile"],["signingAgent","SigningAgent.com profile"],["mobileNotaryNet","MobileNotaryNet"],["notaryNearMe","NotaryNearMe"],["proof","Proof"]]
     .filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
   const rv = [["yelp","Yelp"],["thumbtack","Thumbtack"]].filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
   if (rv.length) $("footLinks").innerHTML = "Reviews: " + rv.join(" · ");
