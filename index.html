@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Notary Services | Book an Appointment</title>
-<meta name="description" content="Mobile and in-office notary public services. See transparent pricing and book your appointment online.">
+<title>Notary by Judee | Mobile Notary in Broward &amp; Palm Beach County</title>
+<meta name="description" content="Notary by Judee: Florida mobile notary serving Broward and Palm Beach County. Clear pricing, travel zones from Davie (33314), witnesses, loan signings and weddings. Request an appointment online.">
 <style>
   :root{
     --ink:#1c2433; --muted:#5b6474; --paper:#fbfaf7; --card:#ffffff;
@@ -17,54 +17,62 @@
   a{color:var(--accent)}
   .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 
-  /* Header */
   header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
   header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
   .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink)}
-  .seal{width:34px;height:34px;border-radius:50%;border:2px solid var(--seal);display:grid;place-items:center;color:var(--seal);font-size:.95rem}
+  .seal{width:34px;height:34px;border-radius:50%;border:2px solid var(--seal);display:grid;place-items:center;color:var(--seal);font-family:Georgia,serif;font-size:1.05rem;font-weight:700}
   nav a{margin-left:20px;text-decoration:none;color:var(--muted);font-size:.95rem}
   nav a:hover{color:var(--accent)}
-  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem}
+  .btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 22px;border-radius:6px;text-decoration:none;font-weight:600;border:none;cursor:pointer;font-size:1rem;text-align:center}
   .btn:hover{background:var(--accent-dark)}
   .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
   .btn.ghost:hover{background:#eef3f8}
   @media(max-width:700px){nav .link{display:none}}
 
-  /* Hero */
-  .hero{padding:72px 0 56px}
-  .hero h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.15;max-width:720px}
-  .hero p{color:var(--muted);font-size:1.15rem;max-width:620px;margin:18px 0 28px}
+  .hero{padding:72px 20px 56px}
+  .hero h1{font-size:clamp(2rem,4.5vw,3rem);line-height:1.15;max-width:760px}
+  .hero p{color:var(--muted);font-size:1.15rem;max-width:640px;margin:18px 0 28px}
   .hero .actions{display:flex;gap:12px;flex-wrap:wrap}
   .badges{display:flex;gap:22px;flex-wrap:wrap;margin-top:36px;color:var(--muted);font-size:.92rem}
   .badges span::before{content:"✓ ";color:var(--seal);font-weight:700}
 
   section{padding:56px 0}
   section h2{font-size:1.9rem;margin-bottom:8px}
-  .lead{color:var(--muted);margin-bottom:32px}
+  h3.sub{font-size:1.25rem;margin:40px 0 14px}
+  .lead{color:var(--muted);margin-bottom:28px}
 
-  /* Pricing */
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px}
-  .card h3{font-size:1.15rem;margin-bottom:6px}
+  .card h3{font-size:1.12rem;margin-bottom:6px}
   .price{font-size:1.8rem;font-weight:700;color:var(--accent);margin:6px 0}
   .price small{font-size:.9rem;color:var(--muted);font-weight:400}
   .card p{color:var(--muted);font-size:.95rem}
   .card.featured{border-color:var(--seal);box-shadow:0 0 0 1px var(--seal)}
-  .note{margin-top:20px;font-size:.88rem;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
+  th{background:#f4f1ea;font-weight:600}
+  td.amt{font-weight:700;color:var(--accent);white-space:nowrap}
+  td .muted{color:var(--muted);font-size:.88rem}
+  .note{margin-top:18px;font-size:.88rem;color:var(--muted)}
 
-  /* Booking */
   #book{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .embed{width:100%;height:720px;border:1px solid var(--line);border-radius:10px;background:#fff}
-  form{display:grid;gap:14px;max-width:640px}
+  form{display:grid;gap:14px;max-width:680px}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   @media(max-width:600px){.row{grid-template-columns:1fr}}
   label{font-size:.9rem;font-weight:600;display:block;margin-bottom:4px}
+  .check{display:flex;align-items:center;gap:10px;font-weight:400;margin:0}
+  .check input{width:18px;height:18px}
+  fieldset{border:1px solid var(--line);border-radius:8px;padding:12px 16px;display:grid;gap:8px}
+  legend{font-size:.9rem;font-weight:600;padding:0 6px}
   input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cfd5de;border-radius:6px;font-size:1rem;font-family:inherit;background:#fff}
   textarea{min-height:90px}
   .estimate{background:#f3f6fa;border:1px dashed #b9c6d6;border-radius:8px;padding:14px 16px;font-size:.98rem}
-  .estimate strong{color:var(--accent);font-size:1.2rem}
+  .estimate strong{color:var(--accent);font-size:1.3rem}
+  .estimate ul{list-style:none;margin-top:6px;color:var(--muted);font-size:.9rem}
+  .sendrow{display:flex;gap:12px;flex-wrap:wrap}
+  .sendrow .btn{flex:1;min-width:200px}
+  .hidden{display:none}
 
-  /* FAQ */
   details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
   summary{cursor:pointer;font-weight:600}
   details p{color:var(--muted);margin-top:8px}
@@ -77,42 +85,59 @@
 
 <!--
   =================================================================
-  EDIT YOUR BUSINESS DETAILS HERE  (everything below updates itself)
+  EDIT YOUR BUSINESS DETAILS & PRICES HERE (the page updates itself)
+  Florida limits: $10 max per notarial act; $30 max for a wedding ceremony.
+  Travel, witness, printing and other service fees are separate.
   =================================================================
 -->
 <script>
 const BUSINESS = {
-  name:        "Your Name Notary Services",
-  tagline:     "Fast, friendly notarizations — at my office or at your door.",
-  area:        "Serving Your City & surrounding counties",
-  phone:       "(555) 123-4567",
-  email:       "you@example.com",
-  hours:       "Mon–Sat, 8am–8pm · Evenings & weekends by request",
-  commission:  "Commissioned Notary Public, State of ______",
+  name:       "Notary by Judee",
+  tagline:    "Mobile notary that comes to you, across Broward & Palm Beach County.",
+  area:       "Based in Davie (33314), serving all of Broward and Palm Beach County",
+  phone:      "954-881-5344",
+  email:      "NotarybyJudee@gmail.com",
+  hours:      ["Weekends: early morning until 11am", "Weekdays: 5pm–8pm, by request"],
+  commission: "Florida Commissioned Notary Public",
+  stampFee:   10,     // Florida maximum per notarial act
 
-  // Paste your free Cal.com or Calendly link here, e.g. "https://cal.com/yourname"
-  // Leave it as "" to show the built-in request form instead.
-  bookingLink: "",
-
-  // Your prices. "per" is optional. Check your state's maximum fee per notarial act!
+  // id is used by the request form. "travel": true means the travel zone fee is added.
   services: [
-    { name:"Standard Notarization",  price:10,  per:"per signature", desc:"Acknowledgments, jurats, and oaths at my office." },
-    { name:"Mobile Notary",          price:40,  per:"travel fee",    desc:"I come to your home, office, hospital, or care facility. Notary fees per signature are added.", featured:true },
-    { name:"Loan Signing",           price:150, per:"per package",   desc:"Refinance, purchase, HELOC, and seller packages. Printing included." },
-    { name:"Remote Online (RON)",    price:25,  per:"per session",   desc:"Notarize by secure video from anywhere (where allowed by law)." },
-    { name:"After-Hours / Rush",     price:25,  per:"add-on",        desc:"Appointments before 8am, after 8pm, or same-hour." },
-    { name:"Witness",                price:20,  per:"per witness",   desc:"Need an extra witness for your document? I can arrange one." }
+    { id:"meet",    name:"Meet-Up Notarization", price:10,  per:"per stamp",  travel:false,
+      desc:"Meet me at a public spot near Davie / 33314. No travel fee, just $10 per notarized signature." },
+    { id:"mobile",  name:"Mobile Notary",        price:35,  per:"travel from", travel:true, featured:true,
+      desc:"I come to your home, office, hospital or care facility. Travel fee by zone plus $10 per stamp." },
+    { id:"loan",    name:"Loan Signing",         price:150, per:"per package", travel:"far",
+      desc:"Refinance, purchase, HELOC and seller packages. Printing and Zone 1–2 travel included." },
+    { id:"wedding", name:"Wedding Ceremony",     price:30,  per:"ceremony",   travel:true,
+      desc:"Simple, heartfelt ceremonies (Florida marriage license required). Travel by zone." }
+  ],
+
+  // Travel zones, measured from Davie 33314
+  zones: [
+    { name:"Zone 1: up to 10 miles",  fee:35, places:"Davie, Plantation, Fort Lauderdale, Dania Beach, Hollywood, Cooper City, Sunrise, Lauderhill" },
+    { name:"Zone 2: 10–20 miles",     fee:50, places:"Weston, Pembroke Pines, Miramar, Tamarac, Coral Springs, Margate, Pompano Beach, Hallandale" },
+    { name:"Zone 3: 20–35 miles",     fee:70, places:"Parkland, Coconut Creek, Deerfield Beach, Boca Raton, Delray Beach" },
+    { name:"Zone 4: 35+ miles",       fee:90, places:"Boynton Beach, Lake Worth, Wellington, West Palm Beach and north (call for a quote past 50 miles)" }
+  ],
+
+  witnessFee: 25,   // per witness I bring
+  extras: [
+    { id:"print",    name:"Printing / scanning",                 fee:15, desc:"I print your emailed documents, or scan them back to you." },
+    { id:"facility", name:"Hospital, jail or nursing facility",  fee:25, desc:"Covers extra wait time, parking and facility check-in." },
+    { id:"rush",     name:"Rush / same-day",                     fee:25, desc:"Same-day or within 3 hours, when available." }
   ]
 };
 </script>
 
 <header>
   <div class="wrap sans">
-    <a href="#" class="brand"><span class="seal">✦</span><span data-b="name"></span></a>
+    <a href="#" class="brand"><span class="seal">J</span><span data-b="name"></span></a>
     <nav>
       <a class="link" href="#pricing">Pricing</a>
+      <a class="link" href="#travel">Travel</a>
       <a class="link" href="#faq">FAQ</a>
-      <a class="btn" href="#book" style="margin-left:20px;padding:9px 16px">Book now</a>
+      <a class="btn" href="#book" style="margin-left:20px;padding:9px 16px">Request</a>
     </nav>
   </div>
 </header>
@@ -120,31 +145,39 @@ const BUSINESS = {
 <main>
   <div class="wrap hero">
     <h1 data-b="tagline"></h1>
-    <p><span data-b="area"></span>. Clear, upfront pricing and online booking in under a minute.</p>
+    <p><span data-b="area"></span>. See your price upfront, then send a request in under a minute.</p>
     <div class="actions sans">
-      <a class="btn" href="#book">Book an appointment</a>
-      <a class="btn ghost" id="callBtn" href="#">Call / Text</a>
+      <a class="btn" href="#book">Request an appointment</a>
+      <a class="btn ghost" id="callBtn" href="#">Call or text <span data-b="phone"></span></a>
     </div>
     <div class="badges sans">
       <span data-b="commission"></span>
-      <span>Bonded &amp; insured</span>
-      <span>Mobile service available</span>
+      <span>Bonded</span>
+      <span>Witnesses available</span>
+      <span>Weekend mornings &amp; weekday evenings</span>
     </div>
   </div>
 
   <section id="pricing">
     <div class="wrap">
       <h2>Pricing</h2>
-      <p class="lead sans">No surprises. You'll know the total before I arrive.</p>
+      <p class="lead sans">Simple, honest pricing. I'll confirm your total before the appointment.</p>
       <div class="grid sans" id="priceGrid"></div>
-      <p class="note sans">Notary fees per notarial act are set within the limits of state law. Travel and service fees are separate and agreed before your appointment. I am not an attorney and cannot give legal advice or prepare legal documents.</p>
+
+      <h3 class="sub" id="travel">Travel fees (from Davie, 33314)</h3>
+      <table class="sans" id="zoneTable"></table>
+
+      <h3 class="sub">Witnesses &amp; extras</h3>
+      <table class="sans" id="extraTable"></table>
+
+      <p class="note sans">Florida law limits notary fees to $10 per notarial act and $30 for a marriage ceremony. Travel, witness, printing and other service fees are separate and agreed before your appointment. Witnessing a vote-by-mail ballot is always free. I am not an attorney licensed to practice law in Florida and cannot give legal advice or prepare legal documents.</p>
     </div>
   </section>
 
   <section id="book">
     <div class="wrap">
-      <h2>Book an appointment</h2>
-      <p class="lead sans">Pick a time below. Please bring a valid, unexpired government-issued photo ID, and don't sign your document beforehand.</p>
+      <h2>Request an appointment</h2>
+      <p class="lead sans">Fill this in and send it by email or text. I'll reach out to confirm your time and total. Every signer needs a current government-issued photo ID. Please don't sign your document before we meet.</p>
       <div id="bookingArea" class="sans"></div>
     </div>
   </section>
@@ -153,11 +186,12 @@ const BUSINESS = {
     <div class="wrap">
       <h2>Frequently asked questions</h2>
       <div class="sans" style="margin-top:20px">
-        <details><summary>What do I need to bring?</summary><p>A current government-issued photo ID (driver's license, state ID, or passport) for every person signing, plus the complete, unsigned document.</p></details>
-        <details><summary>Can you tell me which form I need or how to fill it out?</summary><p>No. Notaries can't give legal advice or choose documents for you. Please contact an attorney or the agency requesting the document.</p></details>
-        <details><summary>Do you come to hospitals, jails, or care facilities?</summary><p>Yes. Mention it when booking so I can confirm the signer is able to sign and has acceptable ID.</p></details>
-        <details><summary>How do I pay?</summary><p>Cash, card, or common payment apps. Payment is due at the appointment.</p></details>
-        <details><summary>What if I need to cancel?</summary><p>No charge if you cancel at least 2 hours before. Late cancellations for mobile appointments may be charged the travel fee.</p></details>
+        <details><summary>What are your hours?</summary><p id="faqHours"></p></details>
+        <details><summary>What do I need to have ready?</summary><p>A current government-issued photo ID (driver's license, state ID or passport) for every signer, plus the complete, unsigned document. If your document needs witnesses, let me know when you request and I can bring them.</p></details>
+        <details><summary>Can you tell me which form I need or how to fill it out?</summary><p>No. Notaries can't give legal advice or choose documents for you. Please contact an attorney or the office asking for the document.</p></details>
+        <details><summary>Do you come to hospitals, jails and nursing homes?</summary><p>Yes. Mention it in your request. The signer must be alert, able to understand what they're signing, and have acceptable ID.</p></details>
+        <details><summary>How do I pay?</summary><p>Cash, Zelle, Cash App or card. Payment is due at the appointment.</p></details>
+        <details><summary>What if I need to cancel?</summary><p>No charge if you cancel at least 2 hours ahead. For mobile appointments cancelled after I'm on the way, the travel fee applies.</p></details>
       </div>
     </div>
   </section>
@@ -165,7 +199,7 @@ const BUSINESS = {
 
 <footer>
   <div class="wrap sans">
-    <div><strong data-b="name"></strong><br><span data-b="hours"></span></div>
+    <div><strong data-b="name"></strong><br><span id="footHours"></span></div>
     <div><a id="phoneLink" href="#"></a><br><a id="emailLink" href="#"></a></div>
   </div>
 </footer>
@@ -174,78 +208,132 @@ const BUSINESS = {
 (function(){
   const B = BUSINESS;
   const money = n => "$" + Number(n).toLocaleString();
-  const telHref = "tel:" + B.phone.replace(/[^\d+]/g,"");
+  const digits = B.phone.replace(/\D/g,"");
+  const telHref = "tel:+1" + digits;
+  const $ = id => document.getElementById(id);
 
   document.querySelectorAll("[data-b]").forEach(el => el.textContent = B[el.dataset.b] || "");
-  document.title = B.name + " | Pricing & Appointments";
-  document.getElementById("callBtn").href = telHref;
-  const pl = document.getElementById("phoneLink"); pl.href = telHref; pl.textContent = B.phone;
-  const el = document.getElementById("emailLink"); el.href = "mailto:" + B.email; el.textContent = B.email;
+  $("callBtn").href = telHref;
+  $("phoneLink").href = telHref; $("phoneLink").textContent = B.phone;
+  $("emailLink").href = "mailto:" + B.email; $("emailLink").textContent = B.email;
+  $("footHours").innerHTML = B.hours.join("<br>");
+  $("faqHours").textContent = B.hours.join(" · ") + ". Other times may be possible; just ask.";
 
   // Pricing cards
-  document.getElementById("priceGrid").innerHTML = B.services.map(s => `
+  $("priceGrid").innerHTML = B.services.map(s => `
     <div class="card${s.featured ? " featured" : ""}">
       <h3>${s.name}</h3>
-      <div class="price">${money(s.price)} <small>${s.per || ""}</small></div>
+      <div class="price">${money(s.price)} <small>${s.per}</small></div>
       <p>${s.desc}</p>
     </div>`).join("");
 
-  // Booking: calendar embed if a link is set, otherwise a request form
-  const area = document.getElementById("bookingArea");
-  if (B.bookingLink) {
-    area.innerHTML = `<iframe class="embed" src="${B.bookingLink}" title="Book an appointment" loading="lazy"></iframe>
-      <p class="note">Trouble seeing the calendar? <a href="${B.bookingLink}" target="_blank" rel="noopener">Open booking page</a> or call ${B.phone}.</p>`;
-    return;
-  }
+  $("zoneTable").innerHTML = "<tr><th>Zone</th><th>Areas include</th><th>Fee</th></tr>" +
+    B.zones.map(z => `<tr><td>${z.name}</td><td class="muted">${z.places}</td><td class="amt">${money(z.fee)}</td></tr>`).join("");
 
-  const opts = B.services.map((s,i) => `<option value="${i}">${s.name} — ${money(s.price)} ${s.per||""}</option>`).join("");
-  area.innerHTML = `
+  $("extraTable").innerHTML = "<tr><th>Item</th><th>Details</th><th>Fee</th></tr>" +
+    `<tr><td>Witness</td><td class="muted">I bring a witness for wills, deeds and other documents that need one.</td><td class="amt">${money(B.witnessFee)} each</td></tr>` +
+    B.extras.map(x => `<tr><td>${x.name}</td><td class="muted">${x.desc}</td><td class="amt">${money(x.fee)}</td></tr>`).join("");
+
+  // Request form
+  $("bookingArea").innerHTML = `
     <form id="reqForm">
       <div class="row">
-        <div><label for="fName">Full name</label><input id="fName" required></div>
-        <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" required></div>
+        <div><label for="fName">Full name</label><input id="fName" autocomplete="name" required></div>
+        <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" autocomplete="tel" required></div>
       </div>
       <div class="row">
-        <div><label for="fSvc">Service</label><select id="fSvc">${opts}</select></div>
-        <div><label for="fSigs">Number of signatures / stamps</label><input id="fSigs" type="number" min="1" value="1"></div>
+        <div><label for="fSvc">Service</label><select id="fSvc">${B.services.map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</select></div>
+        <div id="stampsBox"><label for="fStamps">Number of notarized signatures</label><input id="fStamps" type="number" min="1" value="1"></div>
       </div>
+      <div id="zoneBox"><label for="fZone">Where should I meet you?</label>
+        <select id="fZone">${B.zones.map((z,i) => `<option value="${i}">${z.name}: ${z.places.split(",").slice(0,3).join(",")}…</option>`).join("")}</select></div>
+      <div><label for="fWhere">Address or city</label><input id="fWhere" placeholder="Street address, or city if you're not sure yet"></div>
       <div class="row">
         <div><label for="fDate">Preferred date</label><input id="fDate" type="date" required></div>
-        <div><label for="fTime">Preferred time</label><input id="fTime" type="time" required></div>
+        <div><label for="fTime">Preferred time</label>
+          <select id="fTime">
+            <option>Weekend morning (before 11am)</option>
+            <option>Weekday evening, 5–8pm (by request)</option>
+            <option>Other time (I'll explain in notes)</option>
+          </select></div>
       </div>
-      <div><label for="fWhere">Location (for mobile service)</label><input id="fWhere" placeholder="Address, or 'your office'"></div>
-      <div><label for="fNotes">Document type &amp; notes</label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers"></textarea></div>
-      <div class="estimate">Estimated total: <strong id="est">$0</strong> <span id="estNote" style="color:var(--muted)"></span></div>
-      <button class="btn" type="submit">Request appointment</button>
-      <p class="note">This opens a pre-filled email to ${B.email}. I'll confirm your time by text or email.</p>
+      <div class="row">
+        <div><label for="fWit">Witnesses I should bring</label>
+          <select id="fWit"><option value="0">None</option><option value="1">1 witness</option><option value="2">2 witnesses</option></select></div>
+        <div></div>
+      </div>
+      <fieldset><legend>Extras</legend>
+        ${B.extras.map(x => `<label class="check"><input type="checkbox" value="${x.id}" class="xtra"> ${x.name} (+${money(x.fee)})</label>`).join("")}
+      </fieldset>
+      <div><label for="fNotes">Document type &amp; notes</label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers, at a nursing home"></textarea></div>
+      <div class="estimate">Estimated total: <strong id="est">$0</strong><ul id="estList"></ul></div>
+      <div class="sendrow">
+        <button class="btn" type="submit" data-via="email">Send request by email</button>
+        <button class="btn ghost" type="submit" data-via="text">Send request by text</button>
+      </div>
+      <p class="note">Your request isn't booked until I confirm. Final price is confirmed before the appointment.</p>
     </form>`;
 
-  const $ = id => document.getElementById(id);
-  const perSig = B.services[0].price;
-  function estimate(){
-    const s = B.services[$("fSvc").value], n = Math.max(1, +$("fSigs").value || 1);
-    let total, note = "";
-    if (/signature/i.test(s.per||""))      { total = s.price * n; }
-    else if (/travel/i.test(s.per||""))    { total = s.price + perSig * n; note = "(travel + " + n + " × " + money(perSig) + ")"; }
-    else                                   { total = s.price; }
-    $("est").textContent = money(total); $("estNote").textContent = note;
-    return total;
+  function calc(){
+    const s = B.services.find(x => x.id === $("fSvc").value);
+    const z = B.zones[$("fZone").value];
+    const stamps = Math.max(1, parseInt($("fStamps").value) || 1);
+    const wit = +$("fWit").value;
+    const lines = [];
+
+    const needsStamps = s.id === "meet" || s.id === "mobile";
+    $("stampsBox").classList.toggle("hidden", !needsStamps);
+    $("zoneBox").classList.toggle("hidden", s.id === "meet");
+
+    if (s.id !== "mobile") lines.push([s.name, s.price]);
+    if (s.id === "meet")   lines[0] = [`${stamps} notarized signature${stamps>1?"s":""} × ${money(B.stampFee)}`, B.stampFee * stamps];
+    if (s.id === "mobile") {
+      lines.push([`Travel, ${z.name}`, z.fee]);
+      lines.push([`${stamps} notarized signature${stamps>1?"s":""} × ${money(B.stampFee)}`, B.stampFee * stamps]);
+    }
+    if (s.id === "wedding") lines.push([`Travel, ${z.name}`, z.fee]);
+    if (s.id === "loan" && +$("fZone").value >= 2) lines.push([`Travel, ${z.name}`, z.fee]);
+    if (wit) lines.push([`${wit} witness${wit>1?"es":""} × ${money(B.witnessFee)}`, B.witnessFee * wit]);
+    document.querySelectorAll(".xtra:checked").forEach(c => {
+      const x = B.extras.find(e => e.id === c.value);
+      if (!(s.id === "loan" && x.id === "print")) lines.push([x.name, x.fee]);
+    });
+
+    const total = lines.reduce((t,l) => t + l[1], 0);
+    $("est").textContent = money(total);
+    $("estList").innerHTML = lines.map(l => `<li>${l[0]}: ${money(l[1])}</li>`).join("");
+    return { s, z, stamps, wit, lines, total };
   }
-  ["fSvc","fSigs"].forEach(id => $(id).addEventListener("input", estimate));
-  estimate();
+  $("reqForm").addEventListener("input", calc);
+  $("reqForm").addEventListener("change", calc);
+  calc();
 
   $("reqForm").addEventListener("submit", e => {
     e.preventDefault();
-    const s = B.services[$("fSvc").value];
+    const via = (e.submitter && e.submitter.dataset.via) || "email";
+    const r = calc();
+    const extras = [...document.querySelectorAll(".xtra:checked")].map(c => B.extras.find(x => x.id === c.value).name);
     const body = [
-      "Name: " + $("fName").value, "Phone: " + $("fPhone").value,
-      "Service: " + s.name, "Signatures: " + $("fSigs").value,
-      "Date: " + $("fDate").value + "  Time: " + $("fTime").value,
-      "Location: " + $("fWhere").value, "Notes: " + $("fNotes").value,
-      "Estimated total: " + $("est").textContent
-    ].join("\n");
-    location.href = "mailto:" + B.email + "?subject=" + encodeURIComponent("Appointment request – " + $("fName").value)
-                  + "&body=" + encodeURIComponent(body);
+      "New appointment request",
+      "Name: " + $("fName").value,
+      "Phone: " + $("fPhone").value,
+      "Service: " + r.s.name,
+      (r.s.id === "meet" || r.s.id === "mobile") ? "Notarized signatures: " + r.stamps : "",
+      r.s.id !== "meet" ? "Area: " + r.z.name : "",
+      "Address/city: " + $("fWhere").value,
+      "Date: " + $("fDate").value + " | " + $("fTime").value,
+      "Witnesses: " + r.wit,
+      extras.length ? "Extras: " + extras.join(", ") : "",
+      "Notes: " + $("fNotes").value,
+      "Estimated total: " + money(r.total)
+    ].filter(Boolean).join("\n");
+
+    if (via === "text") {
+      location.href = "sms:+1" + digits + "?&body=" + encodeURIComponent(body);
+    } else {
+      location.href = "mailto:" + B.email + "?subject=" + encodeURIComponent("Appointment request – " + $("fName").value)
+                    + "&body=" + encodeURIComponent(body);
+    }
   });
 })();
 </script>
