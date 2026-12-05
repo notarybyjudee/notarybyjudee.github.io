@@ -144,6 +144,7 @@
   .price{font-size:1.8rem;font-weight:700;color:var(--accent);margin:6px 0}
   .price small{font-size:.9rem;color:var(--muted);font-weight:400}
   .card p{color:var(--muted);font-size:.95rem}
+  .card.ask{border:2px dashed var(--seal);background:transparent}
   .card.featured{border-color:var(--seal);box-shadow:0 0 0 1px var(--seal)}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
   th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.95rem;vertical-align:top}
@@ -252,8 +253,18 @@ const BUSINESS = {
     { id:"d-package", career:true, group:"design", name:"Event Marketing Package",   price:135, per:"package",
       desc:"Flyer + invitation + 3 social media graphics, all in one matching look. Save $20 and look polished everywhere.", featured:true },
 
-    // CATCH-ALL: price 0 shows "Custom quote"
-    { id:"other", career:true, group:"other", name:"Something else / not sure", price:0, per:"quote", desc:"" }
+    // CATCH-ALLS: "quote" requests with no set price. One per section, plus a general one.
+    { id:"n-other", career:true, group:"q", quote:true, cat:"notary", name:"Other notary request",
+      desc:"Another document, an unusual location, or several stops? Tell me what you need.",
+      hint:"Tell me about the document(s), how many signers and where you are." },
+    { id:"c-other", career:true, group:"q", quote:true, cat:"career", name:"Other career help",
+      desc:"Federal resumes, career change, job offer questions, HR advice for a small business and more.",
+      hint:"Tell me where you are in your career and what you'd like help with." },
+    { id:"d-other", career:true, group:"q", quote:true, cat:"design", name:"Other design project",
+      desc:"Banners, signs, brochures, labels, church or school materials. If it's printed or posted, ask me.",
+      hint:"Tell me about your event or business, what you need designed and when you need it." },
+    { id:"other",   career:true, group:"q", quote:true, cat:"other", name:"Something else / not sure",
+      desc:"", hint:"Tell me what you need help with. Notary, paperwork, resumes, design, anything." }
   ],
 
   // Travel zones, measured from Davie 33314
@@ -543,6 +554,16 @@ const BUSINESS = {
       <p>${s.desc}</p>
       <p style="margin-top:10px"><a href="#book" data-svc="${s.id}" class="pickSvc">Request this →</a></p>
     </div>`).join("");
+  const askCard = id => { const q = B.services.find(x => x.id === id); return `
+    <div class="card ask">
+      <h3>Something else?</h3>
+      <div class="price"><small>Custom quote</small></div>
+      <p>${q.desc}</p>
+      <p style="margin-top:10px"><a href="#book" data-svc="${q.id}" class="pickSvc">Ask me about it →</a></p>
+    </div>`; };
+  $("priceGrid").insertAdjacentHTML("beforeend", askCard("n-other"));
+  $("careerGrid").insertAdjacentHTML("beforeend", askCard("c-other"));
+  $("designGrid").insertAdjacentHTML("beforeend", askCard("d-other"));
   $("zoneTable").innerHTML = "<tr><th>Zone</th><th>Areas include</th><th>Fee</th></tr>" +
     B.zones.map(z => `<tr><td>${z.name}</td><td class="muted">${z.places}</td><td class="amt">${money(z.fee)}</td></tr>`).join("");
 
@@ -560,7 +581,7 @@ const BUSINESS = {
       <div><label for="fEmail">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="fEmail" type="email" autocomplete="email"></div>
       <input type="text" id="fHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="row">
-        <div><label for="fSvc">Service</label><select id="fSvc"><optgroup label="Notary">${B.services.filter(s => !s.career).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Resume &amp; career">${B.services.filter(s => s.career && !s.group).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Flyers &amp; event design">${B.services.filter(s => s.group === "design").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Other"><option value="other">Something else / not sure</option></optgroup></select></div>
+        <div><label for="fSvc">Service</label><select id="fSvc"><optgroup label="Notary">${B.services.filter(s => !s.career || s.cat === "notary").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Resume &amp; career">${B.services.filter(s => (s.career && !s.group) || s.cat === "career").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Flyers &amp; event design">${B.services.filter(s => s.group === "design" || s.cat === "design").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Other"><option value="other">Something else / not sure</option></optgroup></select></div>
         <div id="stampsBox"><label for="fStamps">Number of notarized signatures</label><input id="fStamps" type="number" min="1" value="1"></div>
       </div>
       <div id="zoneBox"><label for="fZone">Where should I meet you?</label>
@@ -603,12 +624,12 @@ const BUSINESS = {
     const lines = [];
 
     const career = !!s.career;
-    $("fNotes").placeholder = s.id === "other" ? "Tell me what you need help with. Notary, paperwork, resumes, design, anything." : "e.g. Power of attorney, 2 signers, at a nursing home";
-    $("fNotes").required = s.id === "other";
+    $("fNotes").placeholder = s.hint || "e.g. Power of attorney, 2 signers, at a nursing home";
+    $("fNotes").required = !!s.quote;
     $("notaryOnly").classList.toggle("hidden", career);
     if (career) {
       $("stampsBox").classList.add("hidden"); $("zoneBox").classList.add("hidden");
-      if (s.id === "other") {
+      if (s.quote) {
         $("est").textContent = "Custom quote";
         $("estList").innerHTML = "<li>Tell me what you need in the notes and I'll send you a price.</li>";
         return { s, z, stamps, wit: 0, lines: [], total: 0, quote: true };
