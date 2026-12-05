@@ -164,7 +164,7 @@
   .estimate ul{list-style:none;margin-top:6px;color:var(--muted);font-size:.9rem}
   .sendrow{display:flex;gap:12px;flex-wrap:wrap}
   .sendrow .btn{flex:1;min-width:200px}
-  .hidden{display:none}
+  .hidden{display:none !important}
 
   details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-bottom:10px}
   summary{cursor:pointer;font-weight:600}
@@ -218,7 +218,21 @@ const BUSINESS = {
     { id:"loan",    name:"Loan Signing",         price:150, per:"per package", travel:"far",
       desc:"Experienced loan signing agent. Refinance, purchase, HELOC and seller packages. Printing and Zone 1–2 travel included." },
     { id:"wedding", name:"Wedding Ceremony",     price:30,  per:"ceremony",   travel:true,
-      desc:"Simple, heartfelt ceremonies (Florida marriage license required). Travel by zone." }
+      desc:"Simple, heartfelt ceremonies (Florida marriage license required). Travel by zone." },
+
+    // CAREER SERVICES (by phone or video). "career": true keeps them out of the notary price list.
+    { id:"c-resume",  career:true, name:"Resume Writing",            price:150, per:"starting at",
+      desc:"A polished, ATS-friendly resume built from a 1-on-1 interview about your experience and goals." },
+    { id:"c-refresh", career:true, name:"Resume Review & Refresh",   price:75,  per:"starting at",
+      desc:"Already have a resume? I'll edit, reformat and strengthen it, with notes on what to change and why." },
+    { id:"c-cover",   career:true, name:"Cover Letter",              price:50,  per:"per letter",
+      desc:"A tailored cover letter for the job you want. $35 when added to a resume package." },
+    { id:"c-linkedin",career:true, name:"LinkedIn Profile Makeover", price:75,  per:"starting at",
+      desc:"Headline, About section and experience rewritten so recruiters can find you." },
+    { id:"c-consult", career:true, name:"HR Career Consultation",    price:60,  per:"per hour",
+      desc:"Job search strategy, interview practice, salary questions or workplace concerns, from an HR professional's point of view." },
+    { id:"c-bundle",  career:true, name:"Career Starter Bundle",     price:225, per:"bundle",
+      desc:"Resume writing + cover letter + LinkedIn makeover. Save $50.", featured:true }
   ],
 
   // Travel zones, measured from Davie 33314
@@ -255,6 +269,7 @@ const BUSINESS = {
       <a class="link" href="#pricing">Pricing</a>
       <a class="link" href="#about">About</a>
       <a class="link" href="#facilities">Facilities</a>
+      <a class="link" href="#career">Resumes</a>
       <a class="link" href="#faq">FAQ</a>
       <a class="btn" href="#book" style="margin-left:20px;padding:9px 16px">Request</a>
     </nav>
@@ -278,6 +293,7 @@ const BUSINESS = {
       <span>Loan Signing Agent</span>
       <span>Healthcare background</span>
       <span>Witnesses available</span>
+      <span>HR professional: resumes &amp; career help</span>
     </div>
    </div>
    <div class="hero-art" aria-hidden="true">
@@ -360,6 +376,16 @@ const BUSINESS = {
         <p>A power of attorney at a nursing home, a refinance at your kitchen table, or a quick video notarization from your couch: I'll show up on time, explain what to expect, and make it easy.</p>
         <span class="sig">— Judee</span>
       </div>
+    </div>
+  </section>
+
+  <section id="career">
+    <div class="wrap">
+      <span class="kicker">Beyond the stamp</span>
+      <h2>Resume &amp; career services</h2>
+      <p class="lead sans">I'm also an HR professional, and I know what hiring managers look for. I can help you get noticed and feel ready. All sessions are by phone or video, so you can meet from anywhere.</p>
+      <div class="grid sans" id="careerGrid"></div>
+      <p class="note sans">Prices are starting points. I'll confirm a quote after a quick chat about what you need.</p>
     </div>
   </section>
 
@@ -456,13 +482,20 @@ const BUSINESS = {
   $("faqHours").textContent = B.hours.join(" · ") + ". Other times may be possible; just ask.";
 
   // Pricing cards
-  $("priceGrid").innerHTML = B.services.map(s => `
+  $("priceGrid").innerHTML = B.services.filter(s => !s.career).map(s => `
     <div class="card${s.featured ? " featured" : ""}">
       <h3>${s.name}</h3>
       <div class="price">${money(s.price)} <small>${s.per}</small></div>
       <p>${s.desc}</p>
     </div>`).join("");
 
+  $("careerGrid").innerHTML = B.services.filter(s => s.career).map(s => `
+    <div class="card${s.featured ? " featured" : ""}">
+      <h3>${s.name}</h3>
+      <div class="price">${s.per === "starting at" ? "<small>from</small> " : ""}${money(s.price)} <small>${s.per === "starting at" ? "" : s.per}</small></div>
+      <p>${s.desc}</p>
+      <p style="margin-top:10px"><a href="#book" data-svc="${s.id}" class="pickSvc">Request this →</a></p>
+    </div>`).join("");
   $("zoneTable").innerHTML = "<tr><th>Zone</th><th>Areas include</th><th>Fee</th></tr>" +
     B.zones.map(z => `<tr><td>${z.name}</td><td class="muted">${z.places}</td><td class="amt">${money(z.fee)}</td></tr>`).join("");
 
@@ -480,7 +513,7 @@ const BUSINESS = {
       <div><label for="fEmail">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="fEmail" type="email" autocomplete="email"></div>
       <input type="text" id="fHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="row">
-        <div><label for="fSvc">Service</label><select id="fSvc">${B.services.map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</select></div>
+        <div><label for="fSvc">Service</label><select id="fSvc"><optgroup label="Notary">${B.services.filter(s => !s.career).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Resume &amp; career">${B.services.filter(s => s.career).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup></select></div>
         <div id="stampsBox"><label for="fStamps">Number of notarized signatures</label><input id="fStamps" type="number" min="1" value="1"></div>
       </div>
       <div id="zoneBox"><label for="fZone">Where should I meet you?</label>
@@ -496,6 +529,7 @@ const BUSINESS = {
             <option>Other time (I'll explain in notes)</option>
           </select></div>
       </div>
+      <div id="notaryOnly" style="display:grid;gap:14px">
       <div class="row">
         <div><label for="fWit">Witnesses I should bring</label>
           <select id="fWit"><option value="0">None</option><option value="1">1 witness</option><option value="2">2 witnesses</option></select></div>
@@ -504,6 +538,7 @@ const BUSINESS = {
       <fieldset><legend>Extras</legend>
         ${B.extras.map(x => `<label class="check"><input type="checkbox" value="${x.id}" class="xtra"> ${x.name} (+${money(x.fee)})</label>`).join("")}
       </fieldset>
+      </div>
       <div><label for="fNotes">Document type &amp; notes</label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers, at a nursing home"></textarea></div>
       <div class="estimate">Estimated total: <strong id="est">$0</strong><ul id="estList"></ul></div>
       <div class="sendrow">
@@ -520,6 +555,15 @@ const BUSINESS = {
     const wit = +$("fWit").value;
     const lines = [];
 
+    const career = !!s.career;
+    $("notaryOnly").classList.toggle("hidden", career);
+    if (career) {
+      $("stampsBox").classList.add("hidden"); $("zoneBox").classList.add("hidden");
+      const cl = [[s.name + (s.per === "starting at" ? " (starting price)" : ""), s.price]];
+      $("est").textContent = money(s.price);
+      $("estList").innerHTML = cl.map(l => `<li>${l[0]}: ${money(l[1])}</li>`).join("");
+      return { s, z, stamps, wit: 0, lines: cl, total: s.price };
+    }
     const needsStamps = ["meet","mobile","ron"].includes(s.id);
     $("stampsBox").classList.toggle("hidden", !needsStamps);
     $("zoneBox").classList.toggle("hidden", s.id === "meet" || s.id === "ron");
@@ -544,6 +588,7 @@ const BUSINESS = {
     $("estList").innerHTML = lines.map(l => `<li>${l[0]}: ${money(l[1])}</li>`).join("");
     return { s, z, stamps, wit, lines, total };
   }
+  document.querySelectorAll(".pickSvc").forEach(a => a.addEventListener("click", () => { $("fSvc").value = a.dataset.svc; calc(); }));
   $("reqForm").addEventListener("input", calc);
   $("reqForm").addEventListener("change", calc);
   calc();
@@ -559,12 +604,12 @@ const BUSINESS = {
       "Email": $("fEmail").value || "(not given)",
       "Service": r.s.name,
       "Notarized signatures": ["meet","mobile","ron"].includes(r.s.id) ? r.stamps : "n/a",
-      "Travel zone": !["meet","ron"].includes(r.s.id) ? r.z.name : "n/a",
+      "Travel zone": (!["meet","ron"].includes(r.s.id) && !r.s.career) ? r.z.name : "n/a",
       "Address / city": $("fWhere").value,
       "Preferred date": $("fDate").value,
       "Preferred time": $("fTime").value,
-      "Witnesses": r.wit,
-      "Extras": extras.join(", ") || "none",
+      "Witnesses": r.s.career ? "n/a" : r.wit,
+      "Extras": r.s.career ? "none" : (extras.join(", ") || "none"),
       "Notes": $("fNotes").value,
       "Estimated total": money(r.total)
     };
