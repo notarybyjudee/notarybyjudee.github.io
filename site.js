@@ -81,7 +81,7 @@
 
   // Request form
   $("bookingArea").innerHTML = `
-    <form id="reqForm">
+    <form id="reqForm" novalidate>
       <div class="row">
         <div><label for="fName">Full name</label><input id="fName" autocomplete="name" required></div>
         <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" autocomplete="tel" required></div>
@@ -181,6 +181,19 @@
     e.preventDefault();
     if ($("fHoney").value) return;               // spam bots fill hidden fields
     const r = calc();
+    // Friendly check of required boxes (phones hide the built-in warning bubbles)
+    const need = [["fName","your name"],["fPhone","your phone number"],["fDate","a date"]];
+    if (r.s.quote) need.push(["fNotes","what you need (in the notes)"]);
+    document.querySelectorAll("#reqForm .missing").forEach(el => el.classList.remove("missing"));
+    const missing = need.filter(([id]) => !$(id).value.trim());
+    if (missing.length) {
+      missing.forEach(([id]) => $(id).classList.add("missing"));
+      $("sendRowNote").textContent = "Almost there! Please add " + missing.map(m => m[1]).join(", ") + ".";
+      $(missing[0][0]).focus();
+      $(missing[0][0]).scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    $("sendRowNote").textContent = "";
     const extras = [...document.querySelectorAll(".xtra:checked")].map(c => B.extras.find(x => x.id === c.value).name);
     const fields = {
       "Name": $("fName").value,
@@ -203,7 +216,7 @@
     const smsHref = "sms:+1" + digits + "?&body=" + encodeURIComponent(textBody);
 
     const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Sending…";
-    let ok = false;
+    let ok = false, serverMsg = "";
     try {
       const res = await fetch("https://formsubmit.co/ajax/" + B.email, {
         method: "POST",
@@ -216,7 +229,9 @@
       });
       const data = await res.json().catch(() => ({}));
       ok = res.ok && String(data.success) !== "false";
-    } catch (err) { ok = false; }
+      serverMsg = data.message || ("HTTP " + res.status);
+    } catch (err) { ok = false; serverMsg = String(err); }
+    if (!ok) console.warn("Request form: not sent.", serverMsg);
 
     if (ok) {
       $("bookingArea").innerHTML = `
@@ -232,7 +247,8 @@
     } else {
       btn.disabled = false; btn.textContent = "Send my request";
       const mailHref = "mailto:" + B.email + "?subject=" + encodeURIComponent("Appointment request – " + fields.Name) + "&body=" + encodeURIComponent(textBody);
-      $("sendRowNote").innerHTML = `Hmm, that didn't go through. Please send it another way: <a href="${smsHref}">text me</a> or <a href="${mailHref}">email me</a>, both pre-written for you.`;
+      $("sendRowNote").innerHTML = `Sorry, your request couldn't be sent online just now. Please send it another way, it's already written for you:
+        <span class="sendrow" style="margin-top:12px;display:flex"><a class="btn" href="${smsHref}">Text it to Judee</a><a class="btn ghost" href="${mailHref}">Email it instead</a></span>`;
     }
   });
 })();

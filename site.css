@@ -109,3 +109,4 @@
   nav a.cur{color:var(--accent);font-weight:700}
   .mini-about{display:flex;gap:22px;align-items:center;max-width:720px}
   .mini-about img{width:104px;height:104px;object-fit:cover;object-position:center center;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--seal);flex:none}
+  #reqForm .missing{border-color:#c4583a;box-shadow:0 0 0 3px rgba(196,88,58,.18)}
