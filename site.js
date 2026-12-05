@@ -105,9 +105,9 @@
         <div><label for="fDate">${PAGE === "notary" ? "Preferred date" : "Best day for a call"} <span class="req" aria-hidden="true">*</span></label><input id="fDate" aria-required="true" type="date" required></div>
         <div><label for="fTime">Preferred time</label>
           <select id="fTime">
-            <option>${PAGE === "notary" ? "Weekday evening (7pm–9pm)" : "Morning"}</option>
-            <option>${PAGE === "notary" ? "Weekend morning" : "Afternoon"}</option>
-            <option>${PAGE === "notary" ? "Weekend afternoon or evening" : "Evening"}</option>
+            <option>${PAGE === "notary" ? "Weekend morning" : "Morning"}</option>
+            <option>${PAGE === "notary" ? "Weekend afternoon or evening" : "Afternoon"}</option>
+            <option>${PAGE === "notary" ? "Weekday (by request)" : "Evening"}</option>
             <option>Other time (I'll explain in notes)</option>
           </select></div>
       </div>
