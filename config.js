@@ -4,7 +4,7 @@
 const BUSINESS = {
   name:       "Notary by Judee",
   tagline:    "Mobile notary that comes to you, across Broward & Palm Beach County.",
-  area:       "Based in Davie (33314), serving all of Broward and Palm Beach County",
+  area:       "Based in Fort Lauderdale (33314), serving all of Broward and Palm Beach County",
   phone:      "954-881-5344",
   email:      "NotarybyJudee@gmail.com",
   hours:      ["Weekends: 5am–11am and 5pm–8pm", "Weekday evenings: by request"],
@@ -31,7 +31,7 @@ const BUSINESS = {
   // id is used by the request form. "travel": true means the travel zone fee is added.
   services: [
     { id:"meet",    name:"Meet-Up Notarization", price:10,  per:"per stamp",  travel:false,
-      desc:"Meet me at a public spot near Davie / 33314. No travel fee, just $10 per notarized signature." },
+      desc:"Meet me at a public spot near Fort Lauderdale / 33314. No travel fee, just $10 per notarized signature." },
     { id:"mobile",  name:"Mobile Notary",        price:35,  per:"travel from", travel:true, featured:true,
       desc:"I come to your home, office, hospital or care facility. Travel fee by zone plus $10 per stamp." },
     { id:"ron",     name:"Remote Online Notarization", price:25, per:"per notarization", travel:false,
