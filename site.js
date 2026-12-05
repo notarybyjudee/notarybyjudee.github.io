@@ -32,12 +32,17 @@
   if (plinks.length && has("profileLinks")) $("profileLinks").innerHTML = '<a href="#book">Send a signing order →</a><br>Verified on: ' + plinks.join(" · ");
   const D = B.deposit || {};
   const pays = [["square","Pay by card (Square)"],["paypal","PayPal"],["cashapp","Cash App"],["venmo","Venmo"]].filter(([k]) => D[k]);
-  if (pays.length && has("deposit")) {
+  if ((pays.length || D.zelle) && has("deposit")) {
     $("deposit").classList.remove("hidden");
-    $("payButtons").innerHTML = pays.map(([k,t],i) => `<a class="btn${i ? " ghost" : ""}" href="${D[k]}" target="_blank" rel="noopener">${t}</a>`).join("");
-    $("payNote").innerHTML = `Suggested deposit: <strong>${money(D.amount)}</strong>. Put your name and appointment date in the payment note.`
-      + (D.zelle ? ` Zelle: send to ${D.zelle}.` : "")
-      + " Deposits are refunded if you cancel at least 2 hours ahead.";
+    const zbtn = D.zelle ? `<button type="button" class="btn${pays.length ? " ghost" : ""}" id="zelleCopy">Copy Zelle email</button>` : "";
+    $("payButtons").innerHTML = pays.map(([k,t],i) => `<a class="btn${i ? " ghost" : ""}" href="${D[k]}" target="_blank" rel="noopener">${t}</a>`).join("") + zbtn;
+    $("payNote").innerHTML = `Suggested deposit: <strong>${money(D.amount)}</strong>.`
+      + (D.zelle ? ` Pay with Zelle in your bank's app, sent to <strong>${D.zelle}</strong>.` : "")
+      + " Put your name and appointment date in the payment note. Deposits are refunded if you cancel at least 2 hours ahead.";
+    if (has("zelleCopy")) $("zelleCopy").addEventListener("click", () => {
+      const done = () => { $("zelleCopy").textContent = "Copied ✓"; setTimeout(() => $("zelleCopy").textContent = "Copy Zelle email", 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(D.zelle).then(done, () => prompt("Zelle email:", D.zelle)); else prompt("Zelle email:", D.zelle);
+    });
   }
   if (has("faqHours")) $("faqHours").textContent = B.hours.join(" · ") + ". Other times may be possible; just ask.";
 
