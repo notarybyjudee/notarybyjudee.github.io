@@ -55,7 +55,8 @@
  "priceRange": "$10–$150",
  "sameAs": [
   "https://www.signingagent.com/profile/161544835",
-  "https://notary.snapdocs.com/notary-public/florida/fort-lauderdale/judee-bathard"
+  "https://notary.snapdocs.com/notary-public/florida/fort-lauderdale/judee-bathard",
+  "https://www.yelp.com/biz/notary-by-judee-davie"
  ]
 }
 </script>
@@ -161,6 +162,7 @@ const BUSINESS = {
   profiles: {
     snapdocs:     "https://notary.snapdocs.com/notary-public/florida/fort-lauderdale/judee-bathard",   // e.g. "https://www.snapdocs.com/..."
     signingAgent: "https://www.signingagent.com/profile/161544835",   // e.g. "https://www.signingagent.com/profile/..."
+    yelp:         "https://www.yelp.com/biz/notary-by-judee-davie",
     proof:        ""    // optional: a Proof page or invite link, if you have one
   },
 
@@ -329,7 +331,7 @@ const BUSINESS = {
 <footer>
   <div class="wrap sans">
     <div><strong data-b="name"></strong><br><span id="footHours"></span></div>
-    <div><a id="phoneLink" href="#"></a><br><a id="emailLink" href="#"></a></div>
+    <div><a id="phoneLink" href="#"></a><br><a id="emailLink" href="#"></a><br><span id="footLinks"></span></div>
   </div>
 </footer>
 
@@ -352,6 +354,7 @@ const BUSINESS = {
   const P = B.profiles || {};
   const plinks = [["snapdocs","Snapdocs profile"],["signingAgent","SigningAgent.com profile"],["proof","Proof"]]
     .filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
+  if (P.yelp) $("footLinks").innerHTML = `<a href="${P.yelp}" target="_blank" rel="noopener">Read &amp; leave reviews on Yelp ↗</a>`;
   if (plinks.length) $("profileLinks").innerHTML = '<a href="#book">Send a signing order →</a><br>Verified on: ' + plinks.join(" · ");
   const D = B.deposit || {};
   const pays = [["square","Pay by card (Square)"],["paypal","PayPal"],["cashapp","Cash App"],["venmo","Venmo"]].filter(([k]) => D[k]);
