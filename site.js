@@ -82,9 +82,10 @@
   // Request form
   $("bookingArea").innerHTML = `
     <form id="reqForm" novalidate>
+      <p class="reqnote"><span class="req" aria-hidden="true">*</span> Required</p>
       <div class="row">
-        <div><label for="fName">Full name</label><input id="fName" autocomplete="name" required></div>
-        <div><label for="fPhone">Phone</label><input id="fPhone" type="tel" autocomplete="tel" required></div>
+        <div><label for="fName">Full name <span class="req" aria-hidden="true">*</span></label><input id="fName" aria-required="true" autocomplete="name" required></div>
+        <div><label for="fPhone">Phone <span class="req" aria-hidden="true">*</span></label><input id="fPhone" aria-required="true" type="tel" autocomplete="tel" required></div>
       </div>
       <div><label for="fEmail">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="fEmail" type="email" autocomplete="email"></div>
       <input type="text" id="fHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
@@ -96,7 +97,7 @@
         <select id="fZone">${B.zones.map((z,i) => `<option value="${i}">${z.name}: ${z.places.split(",").slice(0,3).join(",")}…</option>`).join("")}</select></div>
       <div id="whereBox"><label for="fWhere">Address or city</label><input id="fWhere" placeholder="Street address, or city if you're not sure yet"></div>
       <div class="row">
-        <div><label for="fDate">${PAGE === "notary" ? "Preferred date" : "Best day for a call"}</label><input id="fDate" type="date" required></div>
+        <div><label for="fDate">${PAGE === "notary" ? "Preferred date" : "Best day for a call"} <span class="req" aria-hidden="true">*</span></label><input id="fDate" aria-required="true" type="date" required></div>
         <div><label for="fTime">Preferred time</label>
           <select id="fTime">
             <option>${PAGE === "notary" ? "Weekend morning (5am–11am)" : "Morning"}</option>
@@ -115,7 +116,7 @@
         ${B.extras.map(x => `<label class="check"><input type="checkbox" value="${x.id}" class="xtra"> ${x.name} (+${money(x.fee)})</label>`).join("")}
       </fieldset>
       </div>
-      <div><label for="fNotes">${PAGE === "notary" ? "Document type &amp; notes" : PAGE === "career" ? "Tell me about your goals" : "Tell me about your event or project"}</label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers, at a nursing home"></textarea></div>
+      <div><label for="fNotes">${PAGE === "notary" ? "Document type &amp; notes" : PAGE === "career" ? "Tell me about your goals" : "Tell me about your event or project"} <span id="notesReq" class="hidden"><span class="req" aria-hidden="true">*</span></span></label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers, at a nursing home"></textarea></div>
       <div class="estimate">Estimated total: <strong id="est">$0</strong><ul id="estList"></ul></div>
       <div class="sendrow">
         <button class="btn" type="submit" id="sendBtn">Send my request</button>
@@ -134,6 +135,8 @@
     const career = !!s.career;
     $("fNotes").placeholder = s.hint || "e.g. Power of attorney, 2 signers, at a nursing home";
     $("fNotes").required = !!s.quote;
+    $("fNotes").setAttribute("aria-required", s.quote ? "true" : "false");
+    $("notesReq").classList.toggle("hidden", !s.quote);
     $("notaryOnly").classList.toggle("hidden", career);
     if (career) {
       $("stampsBox").classList.add("hidden"); $("zoneBox").classList.add("hidden"); $("whereBox").classList.add("hidden");
