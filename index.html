@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Notary by Judee | Mobile Notary in Broward &amp; Palm Beach County</title>
+<title>Notary by Judee | Mobile &amp; Online Notary, Loan Signing Agent | Broward &amp; Palm Beach</title>
 <meta name="description" content="Notary by Judee: Florida mobile notary serving Broward and Palm Beach County. Clear pricing, travel zones from Davie (33314), witnesses, loan signings and weddings. Request an appointment online.">
 <style>
   :root{
@@ -100,6 +100,15 @@ const BUSINESS = {
   hours:      ["Weekends: early morning until 11am", "Weekdays: 5pm–8pm, by request"],
   commission: "Florida Commissioned Notary Public",
   stampFee:   10,     // Florida maximum per notarial act
+  ronFee:     25,     // Florida maximum per online notarization
+
+  // Your profile links. Paste the full web address between the quotes.
+  // A button only appears on the site once its link is filled in.
+  profiles: {
+    snapdocs:     "",   // e.g. "https://www.snapdocs.com/..."
+    signingAgent: "",   // e.g. "https://www.signingagent.com/profile/..."
+    proof:        ""    // optional: a Proof page or invite link, if you have one
+  },
 
   // id is used by the request form. "travel": true means the travel zone fee is added.
   services: [
@@ -107,8 +116,10 @@ const BUSINESS = {
       desc:"Meet me at a public spot near Davie / 33314. No travel fee, just $10 per notarized signature." },
     { id:"mobile",  name:"Mobile Notary",        price:35,  per:"travel from", travel:true, featured:true,
       desc:"I come to your home, office, hospital or care facility. Travel fee by zone plus $10 per stamp." },
+    { id:"ron",     name:"Remote Online Notarization", price:25, per:"per notarization", travel:false,
+      desc:"Notarize by secure video from anywhere, through Proof. No travel, no printing. Florida limit: $25." },
     { id:"loan",    name:"Loan Signing",         price:150, per:"per package", travel:"far",
-      desc:"Refinance, purchase, HELOC and seller packages. Printing and Zone 1–2 travel included." },
+      desc:"Experienced loan signing agent. Refinance, purchase, HELOC and seller packages. Printing and Zone 1–2 travel included." },
     { id:"wedding", name:"Wedding Ceremony",     price:30,  per:"ceremony",   travel:true,
       desc:"Simple, heartfelt ceremonies (Florida marriage license required). Travel by zone." }
   ],
@@ -135,7 +146,7 @@ const BUSINESS = {
     <a href="#" class="brand"><span class="seal">J</span><span data-b="name"></span></a>
     <nav>
       <a class="link" href="#pricing">Pricing</a>
-      <a class="link" href="#travel">Travel</a>
+      <a class="link" href="#facilities">Facilities</a>
       <a class="link" href="#faq">FAQ</a>
       <a class="btn" href="#book" style="margin-left:20px;padding:9px 16px">Request</a>
     </nav>
@@ -153,10 +164,54 @@ const BUSINESS = {
     <div class="badges sans">
       <span data-b="commission"></span>
       <span>Bonded</span>
+      <span>Remote Online Notary</span>
+      <span>Loan Signing Agent</span>
+      <span>Healthcare background</span>
       <span>Witnesses available</span>
-      <span>Weekend mornings &amp; weekday evenings</span>
     </div>
   </div>
+
+  <section id="serve" style="padding-top:8px">
+    <div class="wrap">
+      <h2>Who I serve</h2>
+      <p class="lead sans">Three kinds of clients, one dependable notary.</p>
+      <div class="grid sans">
+        <div class="card">
+          <h3>Families &amp; individuals</h3>
+          <p>Powers of attorney, affidavits, vehicle titles, travel consent for minors, real estate documents and more. At your home, a meet-up spot, or online by video.</p>
+          <p style="margin-top:12px"><a href="#book">Request an appointment →</a></p>
+        </div>
+        <div class="card featured">
+          <h3>Nursing homes, assisted living, hospice &amp; hospitals</h3>
+          <p>With my healthcare background, I'm calm and patient with elderly and medically fragile signers, and I know how facilities work. I handle powers of attorney, health care surrogate designations, living wills, HIPAA releases and other resident paperwork, and I can bring witnesses.</p>
+          <p style="margin-top:12px"><a href="#facilities">Facility partnerships →</a></p>
+        </div>
+        <div class="card">
+          <h3>Title, escrow, lenders &amp; real estate agents</h3>
+          <p>Experienced loan signing agent with a real estate background. Accurate, on-time closings with scanbacks, plus remote online notarization for out-of-town signers.</p>
+          <p style="margin-top:12px" id="profileLinks"><a href="#book">Send a signing order →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="facilities" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <h2>For care facilities</h2>
+      <p class="lead sans">Social workers, administrators, discharge planners and admissions teams: keep a notary you can count on.</p>
+      <div class="grid sans">
+        <div><h3 style="font-size:1.05rem">On-call for residents &amp; families</h3><p style="color:var(--muted)">Bedside notarizations by appointment, including same-day visits when available.</p></div>
+        <div><h3 style="font-size:1.05rem">Witnesses provided</h3><p style="color:var(--muted)">I can bring qualified witnesses for documents that need them, so your staff don't have to step in.</p></div>
+        <div><h3 style="font-size:1.05rem">Healthcare-aware</h3><p style="color:var(--muted)">I'm comfortable working around care schedules, infection-control rules and residents with limited mobility.</p></div>
+        <div><h3 style="font-size:1.05rem">Standing facility rates</h3><p style="color:var(--muted)">Ask about simple billing and set rates for facilities that refer residents regularly.</p></div>
+      </div>
+      <div class="sendrow sans" style="margin-top:28px;max-width:640px">
+        <a class="btn" id="facilityEmail" href="#">Email me about a partnership</a>
+        <a class="btn ghost" id="facilityCall" href="#">Call 954-881-5344</a>
+      </div>
+      <p class="note sans">The signer must be alert, understand what they are signing, sign willingly, and have acceptable ID. A notary cannot assess medical or legal capacity, give legal advice, or prepare documents.</p>
+    </div>
+  </section>
 
   <section id="pricing">
     <div class="wrap">
@@ -187,6 +242,7 @@ const BUSINESS = {
       <h2>Frequently asked questions</h2>
       <div class="sans" style="margin-top:20px">
         <details><summary>What are your hours?</summary><p id="faqHours"></p></details>
+        <details><summary>How does remote online notarization work?</summary><p>Choose "Remote Online Notarization" in the request form. I'll email you a secure link to a video session through Proof. You'll need a computer or phone with a camera, a current government-issued photo ID, and your document as a PDF. Most sessions take about 15 minutes.</p></details>
         <details><summary>What do I need to have ready?</summary><p>A current government-issued photo ID (driver's license, state ID or passport) for every signer, plus the complete, unsigned document. If your document needs witnesses, let me know when you request and I can bring them.</p></details>
         <details><summary>Can you tell me which form I need or how to fill it out?</summary><p>No. Notaries can't give legal advice or choose documents for you. Please contact an attorney or the office asking for the document.</p></details>
         <details><summary>Do you come to hospitals, jails and nursing homes?</summary><p>Yes. Mention it in your request. The signer must be alert, able to understand what they're signing, and have acceptable ID.</p></details>
@@ -217,6 +273,13 @@ const BUSINESS = {
   $("phoneLink").href = telHref; $("phoneLink").textContent = B.phone;
   $("emailLink").href = "mailto:" + B.email; $("emailLink").textContent = B.email;
   $("footHours").innerHTML = B.hours.join("<br>");
+  $("facilityCall").href = telHref;
+  $("facilityEmail").href = "mailto:" + B.email + "?subject=" + encodeURIComponent("Facility notary partnership")
+    + "&body=" + encodeURIComponent("Facility name:\nYour name & role:\nPhone:\nAbout how many notarizations per month:\nQuestions:");
+  const P = B.profiles || {};
+  const plinks = [["snapdocs","Snapdocs profile"],["signingAgent","SigningAgent.com profile"],["proof","Proof"]]
+    .filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
+  if (plinks.length) $("profileLinks").innerHTML = '<a href="#book">Send a signing order →</a><br>Verified on: ' + plinks.join(" · ");
   $("faqHours").textContent = B.hours.join(" · ") + ". Other times may be possible; just ask.";
 
   // Pricing cards
@@ -281,9 +344,9 @@ const BUSINESS = {
     const wit = +$("fWit").value;
     const lines = [];
 
-    const needsStamps = s.id === "meet" || s.id === "mobile";
+    const needsStamps = ["meet","mobile","ron"].includes(s.id);
     $("stampsBox").classList.toggle("hidden", !needsStamps);
-    $("zoneBox").classList.toggle("hidden", s.id === "meet");
+    $("zoneBox").classList.toggle("hidden", s.id === "meet" || s.id === "ron");
 
     if (s.id !== "mobile") lines.push([s.name, s.price]);
     if (s.id === "meet")   lines[0] = [`${stamps} notarized signature${stamps>1?"s":""} × ${money(B.stampFee)}`, B.stampFee * stamps];
@@ -291,6 +354,7 @@ const BUSINESS = {
       lines.push([`Travel, ${z.name}`, z.fee]);
       lines.push([`${stamps} notarized signature${stamps>1?"s":""} × ${money(B.stampFee)}`, B.stampFee * stamps]);
     }
+    if (s.id === "ron")    lines[0] = [`${stamps} online notarization${stamps>1?"s":""} × ${money(B.ronFee)}`, B.ronFee * stamps];
     if (s.id === "wedding") lines.push([`Travel, ${z.name}`, z.fee]);
     if (s.id === "loan" && +$("fZone").value >= 2) lines.push([`Travel, ${z.name}`, z.fee]);
     if (wit) lines.push([`${wit} witness${wit>1?"es":""} × ${money(B.witnessFee)}`, B.witnessFee * wit]);
@@ -318,8 +382,8 @@ const BUSINESS = {
       "Name: " + $("fName").value,
       "Phone: " + $("fPhone").value,
       "Service: " + r.s.name,
-      (r.s.id === "meet" || r.s.id === "mobile") ? "Notarized signatures: " + r.stamps : "",
-      r.s.id !== "meet" ? "Area: " + r.z.name : "",
+      ["meet","mobile","ron"].includes(r.s.id) ? "Notarized signatures: " + r.stamps : "",
+      !["meet","ron"].includes(r.s.id) ? "Area: " + r.z.name : "",
       "Address/city: " + $("fWhere").value,
       "Date: " + $("fDate").value + " | " + $("fTime").value,
       "Witnesses: " + r.wit,
