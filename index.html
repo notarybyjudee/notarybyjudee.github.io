@@ -118,7 +118,7 @@
   .step p{color:var(--muted);font-size:.95rem}
   .about{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:start}
   @media(max-width:700px){.about{grid-template-columns:1fr}}
-  .avatar{width:200px;height:200px;border-radius:50% 50% 50% 12px;background:linear-gradient(135deg,var(--accent),#2f8a7f);display:grid;place-items:center;color:#fff;font-family:"Caveat",cursive;font-size:6rem;box-shadow:12px 12px 0 var(--soft)}
+  .avatar{object-fit:cover;width:200px;height:200px;border-radius:50% 50% 50% 12px;background:linear-gradient(135deg,var(--accent),#2f8a7f);display:grid;place-items:center;color:#fff;font-family:"Caveat",cursive;font-size:6rem;box-shadow:12px 12px 0 var(--soft)}
   .about p{font-size:1.12rem;margin-bottom:14px;max-width:640px}
   .sig{font-family:"Caveat",cursive;font-size:2.2rem;color:var(--accent)}
   .hero h1{font-size:clamp(2.1rem,4.8vw,3.3rem);line-height:1.12;font-weight:700;letter-spacing:-.01em}
@@ -367,12 +367,12 @@ const BUSINESS = {
 
   <section id="about">
     <div class="wrap about">
-      <div class="avatar" role="img" aria-label="Judee">J</div>
+      <img class="avatar" src="judee.jpg" alt="Judee, owner of Notary by Judee" width="200" height="200">
       <div>
         <span class="kicker">Nice to meet you</span>
         <h2 style="margin-bottom:18px">A notary who actually cares</h2>
         <p>I started Notary by Judee because signing important papers shouldn't feel scary or rushed. My background is in healthcare, so I'm at home at a bedside, patient with seniors, and gentle with families going through a hard moment.</p>
-        <p>I'm also a real estate professional and loan signing agent, so I know closings inside and out. And when you can't meet in person, I can notarize online by video.</p>
+        <p>I'm also a real estate professional and loan signing agent, so I know closings inside and out. And when you can't meet in person, I can notarize online by video. As an HR professional, I also help people land their next job with resumes, cover letters and career coaching.</p>
         <p>A power of attorney at a nursing home, a refinance at your kitchen table, or a quick video notarization from your couch: I'll show up on time, explain what to expect, and make it easy.</p>
         <span class="sig">— Judee</span>
       </div>
