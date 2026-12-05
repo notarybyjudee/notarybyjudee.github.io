@@ -260,6 +260,7 @@
       btn.disabled = false; btn.textContent = "Send my request";
       const mailHref = "mailto:" + B.email + "?subject=" + encodeURIComponent("Appointment request – " + fields.Name) + "&body=" + encodeURIComponent(textBody);
       $("sendRowNote").innerHTML = `Sorry, your request couldn't be sent online just now. Please send it another way, it's already written for you:
+        <small style="display:block;color:var(--muted);margin-top:6px">(Details: ${String(serverMsg).replace(/[<>&]/g,"")})</small>
         <span class="sendrow" style="margin-top:12px;display:flex"><a class="btn" href="${smsHref}">Text it to Judee</a><a class="btn ghost" href="${mailHref}">Email it instead</a></span>`;
     }
   });
