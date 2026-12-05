@@ -93,8 +93,12 @@
         <div><label for="fSvc">Service</label><select id="fSvc">${B.services.filter(inPage).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</select></div>
         <div id="stampsBox"><label for="fStamps">Number of notarized signatures</label><input id="fStamps" type="number" min="1" value="1"></div>
       </div>
-      <div id="zoneBox"><label for="fZone">Where should I meet you?</label>
-        <select id="fZone">${B.zones.map((z,i) => `<option value="${i}">${z.name}: ${z.places.split(",").slice(0,3).join(",")}…</option>`).join("")}</select></div>
+      <div id="zoneBox" class="row">
+        <div><label for="fZip">ZIP code where I'll meet you <span class="req" aria-hidden="true">*</span></label><input id="fZip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="e.g. 33314"></div>
+        <div><label for="fZone">Travel zone</label>
+        <select id="fZone"><option value="">Enter your ZIP (or pick)</option>${B.zones.map((z,i) => `<option value="${i}">${z.name} (${money(z.fee)})</option>`).join("")}</select></div>
+        <p id="zipNote" class="note" style="grid-column:1/-1;margin:-4px 0 0"></p>
+      </div>
       <div id="whereBox"><label for="fWhere">Address or city</label><input id="fWhere" placeholder="Street address, or city if you're not sure yet"></div>
       <div class="row">
         <div><label for="fDate">${PAGE === "notary" ? "Preferred date" : "Best day for a call"} <span class="req" aria-hidden="true">*</span></label><input id="fDate" aria-required="true" type="date" required></div>
@@ -125,9 +129,28 @@
       <p class="note">Your information is used only to schedule and complete your appointment. It is never sold or shared. Your request isn't booked until I confirm. Final price is confirmed before the appointment.</p>
     </form>`;
 
+  let zipOutside = false;
+  function zipLookup(){
+    const zip = ($("fZip").value || "").replace(/\D/g,"").slice(0,5);
+    const note = $("zipNote");
+    zipOutside = false;
+    if (zip.length < 5) { note.textContent = ""; return; }
+    const hit = (window.ZIP_ZONES || {})[zip];
+    if (hit) {
+      $("fZone").value = String(hit[0]);
+      const z = B.zones[hit[0]];
+      note.textContent = `ZIP ${zip} is ${hit[1] < 1 ? "less than a mile" : "about " + hit[1] + " miles"} from me, so travel is ${z.name.split(":")[0]} (${money(z.fee)}).` + (hit[1] > 50 ? " Past 50 miles I'll confirm your travel price." : "");
+    } else {
+      $("fZone").value = "";
+      zipOutside = true;
+      note.textContent = `ZIP ${zip} is outside Broward & Palm Beach. Send your request anyway and I'll quote travel when I confirm.`;
+    }
+  }
   function calc(){
     const s = B.services.find(x => x.id === $("fSvc").value);
-    const z = B.zones[$("fZone").value];
+    const zi = $("fZone").value;
+    const z = zi === "" ? null : B.zones[+zi];
+    const zLabel = z ? z.name : (zipOutside ? "Outside my usual area (travel quoted)" : "Travel: enter your ZIP");
     const stamps = Math.max(1, parseInt($("fStamps").value) || 1);
     const wit = +$("fWit").value;
     const lines = [];
@@ -158,12 +181,12 @@
     if (s.id !== "mobile") lines.push([s.name, s.price]);
     if (s.id === "meet")   lines[0] = [`${stamps} notarized signature${stamps>1?"s":""} × ${money(B.stampFee)}`, B.stampFee * stamps];
     if (s.id === "mobile") {
-      lines.push([`Travel, ${z.name}`, z.fee]);
+      lines.push([z ? `Travel, ${z.name}` : zLabel, z ? z.fee : 0]);
       lines.push([`${stamps} notarized signature${stamps>1?"s":""} × ${money(B.stampFee)}`, B.stampFee * stamps]);
     }
     if (s.id === "ron")    lines[0] = [`${stamps} online notarization${stamps>1?"s":""} × ${money(B.ronFee)}`, B.ronFee * stamps];
-    if (s.id === "wedding") lines.push([`Travel, ${z.name}`, z.fee]);
-    if (s.id === "loan" && +$("fZone").value >= 2) lines.push([`Travel, ${z.name}`, z.fee]);
+    if (s.id === "wedding") lines.push([z ? `Travel, ${z.name}` : zLabel, z ? z.fee : 0]);
+    if (s.id === "loan") { if (z && +zi >= 2) lines.push([`Travel, ${z.name}`, z.fee]); else if (!z) lines.push([zLabel, 0]); }
     if (wit) lines.push([`${wit} witness${wit>1?"es":""} × ${money(B.witnessFee)}`, B.witnessFee * wit]);
     document.querySelectorAll(".xtra:checked").forEach(c => {
       const x = B.extras.find(e => e.id === c.value);
@@ -172,10 +195,12 @@
 
     const total = lines.reduce((t,l) => t + l[1], 0);
     $("est").textContent = money(total);
-    $("estList").innerHTML = lines.map(l => `<li>${l[0]}: ${money(l[1])}</li>`).join("");
-    return { s, z, stamps, wit, lines, total };
+    $("estList").innerHTML = lines.map(l => `<li>${l[0]}${l[1] || !/Travel|Outside/.test(l[0]) ? ": " + money(l[1]) : ""}</li>`).join("");
+    if (!z && !$("zoneBox").classList.contains("hidden")) $("est").textContent = money(total) + " + travel";
+    return { s, z, zi, stamps, wit, lines, total };
   }
   document.querySelectorAll(".pickSvc").forEach(a => a.addEventListener("click", () => { $("fSvc").value = a.dataset.svc; calc(); }));
+  $("fZip").addEventListener("input", zipLookup);
   $("reqForm").addEventListener("input", calc);
   $("reqForm").addEventListener("change", calc);
   calc();
@@ -187,6 +212,7 @@
     // Friendly check of required boxes (phones hide the built-in warning bubbles)
     const need = [["fName","your name"],["fPhone","your phone number"],["fDate","a date"]];
     if (r.s.quote) need.push(["fNotes","what you need (in the notes)"]);
+    if (!$("zoneBox").classList.contains("hidden") && !r.z && !zipOutside) need.push(["fZip","your ZIP code (for travel)"]);
     document.querySelectorAll("#reqForm .missing").forEach(el => el.classList.remove("missing"));
     const missing = need.filter(([id]) => !$(id).value.trim());
     if (missing.length) {
@@ -204,7 +230,8 @@
       "Email": $("fEmail").value || "(not given)",
       "Service": r.s.name,
       "Notarized signatures": ["meet","mobile","ron"].includes(r.s.id) ? r.stamps : "n/a",
-      "Travel zone": (!["meet","ron"].includes(r.s.id) && !r.s.career) ? r.z.name : "n/a",
+      "ZIP code": $("zoneBox").classList.contains("hidden") ? "n/a" : ($("fZip").value || "(not given)"),
+      "Travel zone": $("zoneBox").classList.contains("hidden") ? "n/a" : (r.z ? r.z.name : "Outside usual area – quote travel"),
       "Address / city": r.s.career ? "n/a" : $("fWhere").value,
       "Preferred date": $("fDate").value,
       "From page": PAGE === "notary" ? "Notary" : PAGE === "career" ? "Resumes & career" : "Design",

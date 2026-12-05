@@ -85,9 +85,9 @@ const BUSINESS = {
 
   // Travel zones, measured from Davie 33314
   zones: [
-    { name:"Zone 1: up to 10 miles",  fee:35, places:"Davie, Plantation, Fort Lauderdale, Dania Beach, Hollywood, Cooper City, Sunrise, Lauderhill" },
-    { name:"Zone 2: 10–20 miles",     fee:50, places:"Weston, Pembroke Pines, Miramar, Tamarac, Coral Springs, Margate, Pompano Beach, Hallandale" },
-    { name:"Zone 3: 20–35 miles",     fee:70, places:"Parkland, Coconut Creek, Deerfield Beach, Boca Raton, Delray Beach" },
+    { name:"Zone 1: up to 10 miles",  fee:35, places:"Davie, Plantation, Fort Lauderdale, Dania Beach, Hollywood, Cooper City, Sunrise, Lauderhill, Hallandale, east Pembroke Pines & Miramar" },
+    { name:"Zone 2: 10–20 miles",     fee:50, places:"Weston, west Pembroke Pines & Miramar, Tamarac, Coral Springs, Margate, Coconut Creek, Pompano Beach" },
+    { name:"Zone 3: 20–35 miles",     fee:70, places:"Parkland, Deerfield Beach, Boca Raton, Delray Beach" },
     { name:"Zone 4: 35+ miles",       fee:90, places:"Boynton Beach, Lake Worth, Wellington, West Palm Beach and north (call for a quote past 50 miles)" }
   ],
 
