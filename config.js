@@ -11,7 +11,7 @@ const BUSINESS = {
   commission: "Florida Commissioned Notary Public",
   // REQUEST FORM DELIVERY: paste your Web3Forms access key between the quotes
   // (get it free at web3forms.com, it arrives by email). Leave "" to use FormSubmit instead.
-  web3formsKey: "",
+  web3formsKey: "8f5b54ce-3140-4345-9216-2f8d2dcacf02",
 
   stampFee:   10,     // Florida maximum per notarial act
   ronFee:     25,     // Florida maximum per online notarization
