@@ -97,7 +97,7 @@ const BUSINESS = {
   area:       "Based in Davie (33314), serving all of Broward and Palm Beach County",
   phone:      "954-881-5344",
   email:      "NotarybyJudee@gmail.com",
-  hours:      ["Weekends: early morning until 11am", "Weekdays: 5pm–8pm, by request"],
+  hours:      ["Weekends: 5am–11am and 5pm–8pm", "Weekday evenings: by request"],
   commission: "Florida Commissioned Notary Public",
   stampFee:   10,     // Florida maximum per notarial act
   ronFee:     25,     // Florida maximum per online notarization
@@ -132,6 +132,16 @@ const BUSINESS = {
     { name:"Zone 4: 35+ miles",       fee:90, places:"Boynton Beach, Lake Worth, Wellington, West Palm Beach and north (call for a quote past 50 miles)" }
   ],
 
+  // DEPOSITS: paste your payment links. The deposit section stays hidden until at least one is filled in.
+  deposit: {
+    amount:  25,     // suggested deposit shown to clients
+    square:  "",     // Square payment link, e.g. "https://square.link/u/..."
+    paypal:  "",     // e.g. "https://paypal.me/yourname"
+    cashapp: "",     // e.g. "https://cash.app/$YourCashtag"
+    venmo:   "",     // e.g. "https://venmo.com/u/YourName"
+    zelle:   "NotarybyJudee@gmail.com"   // shown as text (Zelle has no link). Set to "" to hide.
+  },
+
   witnessFee: 25,   // per witness I bring
   extras: [
     { id:"print",    name:"Printing / scanning",                 fee:15, desc:"I print your emailed documents, or scan them back to you." },
@@ -163,7 +173,7 @@ const BUSINESS = {
     </div>
     <div class="badges sans">
       <span data-b="commission"></span>
-      <span>Bonded</span>
+      <span>Bonded &amp; insured ($25,000 E&amp;O)</span>
       <span>Remote Online Notary</span>
       <span>Loan Signing Agent</span>
       <span>Healthcare background</span>
@@ -237,6 +247,15 @@ const BUSINESS = {
     </div>
   </section>
 
+  <section id="deposit" class="hidden">
+    <div class="wrap">
+      <h2>Pay your deposit</h2>
+      <p class="lead sans">Only pay once I've confirmed your appointment. Your deposit goes toward your total, and you pay the balance at the appointment.</p>
+      <div class="sendrow sans" id="payButtons" style="max-width:760px"></div>
+      <p class="note sans" id="payNote"></p>
+    </div>
+  </section>
+
   <section id="faq">
     <div class="wrap">
       <h2>Frequently asked questions</h2>
@@ -246,7 +265,7 @@ const BUSINESS = {
         <details><summary>What do I need to have ready?</summary><p>A current government-issued photo ID (driver's license, state ID or passport) for every signer, plus the complete, unsigned document. If your document needs witnesses, let me know when you request and I can bring them.</p></details>
         <details><summary>Can you tell me which form I need or how to fill it out?</summary><p>No. Notaries can't give legal advice or choose documents for you. Please contact an attorney or the office asking for the document.</p></details>
         <details><summary>Do you come to hospitals, jails and nursing homes?</summary><p>Yes. Mention it in your request. The signer must be alert, able to understand what they're signing, and have acceptable ID.</p></details>
-        <details><summary>How do I pay?</summary><p>Cash, Zelle, Cash App or card. Payment is due at the appointment.</p></details>
+        <details><summary>How do I pay?</summary><p>Cash, Zelle, Cash App or card. Once your appointment is confirmed, you may be asked for a small deposit, which goes toward your total. The balance is due at the appointment.</p></details>
         <details><summary>What if I need to cancel?</summary><p>No charge if you cancel at least 2 hours ahead. For mobile appointments cancelled after I'm on the way, the travel fee applies.</p></details>
       </div>
     </div>
@@ -280,6 +299,15 @@ const BUSINESS = {
   const plinks = [["snapdocs","Snapdocs profile"],["signingAgent","SigningAgent.com profile"],["proof","Proof"]]
     .filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
   if (plinks.length) $("profileLinks").innerHTML = '<a href="#book">Send a signing order →</a><br>Verified on: ' + plinks.join(" · ");
+  const D = B.deposit || {};
+  const pays = [["square","Pay by card (Square)"],["paypal","PayPal"],["cashapp","Cash App"],["venmo","Venmo"]].filter(([k]) => D[k]);
+  if (pays.length) {
+    $("deposit").classList.remove("hidden");
+    $("payButtons").innerHTML = pays.map(([k,t],i) => `<a class="btn${i ? " ghost" : ""}" href="${D[k]}" target="_blank" rel="noopener">${t}</a>`).join("");
+    $("payNote").innerHTML = `Suggested deposit: <strong>${money(D.amount)}</strong>. Put your name and appointment date in the payment note.`
+      + (D.zelle ? ` Zelle: send to ${D.zelle}.` : "")
+      + " Deposits are refunded if you cancel at least 2 hours ahead.";
+  }
   $("faqHours").textContent = B.hours.join(" · ") + ". Other times may be possible; just ask.";
 
   // Pricing cards
@@ -315,8 +343,9 @@ const BUSINESS = {
         <div><label for="fDate">Preferred date</label><input id="fDate" type="date" required></div>
         <div><label for="fTime">Preferred time</label>
           <select id="fTime">
-            <option>Weekend morning (before 11am)</option>
-            <option>Weekday evening, 5–8pm (by request)</option>
+            <option>Weekend morning (5am–11am)</option>
+            <option>Weekend evening (5pm–8pm)</option>
+            <option>Weekday evening (by request)</option>
             <option>Other time (I'll explain in notes)</option>
           </select></div>
       </div>
