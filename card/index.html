@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judee | Notary by Judee – Digital Business Card</title>
+<meta name="description" content="Judee, Notary by Judee: mobile & online notary, loan signing agent, HR professional and event designer in Broward & Palm Beach County. Tap to call, text, book or save my contact.">
+<link rel="canonical" href="https://notarybyjudee.github.io/card/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../judee.jpg">
+<meta name="theme-color" content="#0e5e5a">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Judee | Notary by Judee">
+<meta property="og:description" content="Mobile & online notary, loan signing agent, resumes and event design. Tap to call, text, book or save my contact.">
+<meta property="og:url" content="https://notarybyjudee.github.io/card/">
+<meta property="og:image" content="https://notarybyjudee.github.io/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2a2420;--muted:#6a5f57;--paper:#fdf8f1;--accent:#0e5e5a;--accent-dark:#0a4542;--seal:#c2913b;--coral:#e0795a;--soft:#f6ede1;--line:#ece3d6}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"DM Sans",system-ui,sans-serif;background:var(--soft);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:24px 16px 40px}
+  .card{width:100%;max-width:420px;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:0 20px 50px rgba(42,36,32,.12)}
+  .top{background:var(--accent);height:120px;position:relative}
+  .top::after{content:"";position:absolute;inset:14px;border:1.5px dashed rgba(240,201,138,.55);border-radius:18px}
+  .photo{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:center 30%;display:block;margin:-66px auto 0;position:relative;border:5px solid var(--paper);box-shadow:0 0 0 2px var(--seal)}
+  .body{padding:14px 26px 28px;text-align:center}
+  .hi{font-family:"Caveat",cursive;font-size:1.7rem;color:var(--coral);line-height:1;transform:rotate(-2deg);display:inline-block}
+  h1{font-family:"Fraunces",serif;font-size:2rem;line-height:1.1;margin:6px 0 6px}
+  .role{color:var(--muted);font-size:.98rem;line-height:1.5}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0 20px}
+  .tags span{background:var(--soft);color:var(--accent-dark);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:500}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+  .quick a{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:.8rem;font-weight:500}
+  .quick .ic{width:54px;height:54px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+  .quick a:hover .ic{background:var(--accent-dark)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:15px 18px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;border:none;cursor:pointer;font-family:inherit;margin-bottom:10px}
+  .btn.primary{background:#b54e33;color:#fff}
+  .btn.primary:hover{background:#9c4129}
+  .btn.line{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn.line:hover{background:#eef5f4}
+  h2{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+  .links a{display:flex;justify-content:space-between;align-items:center;padding:13px 4px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500;font-size:.95rem}
+  .links a span:last-child{color:var(--seal)}
+  .qrbox{display:none;margin:16px auto 0;background:#fff;border-radius:18px;padding:16px;width:230px;box-shadow:0 0 0 2px var(--seal)}
+  .qrbox.show{display:block}
+  .qrbox svg{width:100%;height:auto;display:block}
+  .qrbox p{font-size:.8rem;color:var(--muted);margin-top:8px}
+  .foot{font-size:.78rem;color:var(--muted);margin-top:22px;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+  .toast.show{opacity:1}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top" aria-hidden="true"></div>
+  <img class="photo" src="../judee.jpg" alt="Judee" width="132" height="132">
+  <div class="body">
+    <span class="hi">Hi, I'm Judee!</span>
+    <h1>Notary by Judee</h1>
+    <p class="role">Mobile &amp; Online Notary<br>Loan Signing Agent · HR Professional<br>Resume Writer · Event Designer</p>
+    <div class="tags"><span>Broward</span><span>Palm Beach</span><span>Nursing homes &amp; hospitals</span><span>Bonded &amp; insured</span></div>
+
+    <div class="quick">
+      <a href="tel:+19548815344"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span>Call</a>
+      <a href="sms:+19548815344"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Text</a>
+      <a id="mailLink" href="#"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>Email</a>
+      <a href="../"><span class="ic"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>Website</a>
+    </div>
+
+    <a class="btn primary" href="../#book">Request an appointment</a>
+    <button class="btn line" id="saveContact" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Save my contact</button>
+    <button class="btn line" id="shareBtn" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share this card</button>
+    <button class="btn line" id="qrBtn" type="button" aria-expanded="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Show QR code</button>
+    <div class="qrbox" id="qrBox"><svg role="img" aria-label="QR code for this card" version="1.1" viewBox="0 0 31 31" xmlns="http://www.w3.org/2000/svg"><path d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM9,1H10V2H9zM10,1H11V2H10zM12,1H13V2H12zM13,1H14V2H13zM15,1H16V2H15zM19,1H20V2H19zM23,1H24V2H23zM24,1H25V2H24zM25,1H26V2H25zM26,1H27V2H26zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM1,2H2V3H1zM7,2H8V3H7zM10,2H11V3H10zM11,2H12V3H11zM12,2H13V3H12zM18,2H19V3H18zM20,2H21V3H20zM21,2H22V3H21zM23,2H24V3H23zM29,2H30V3H29zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM10,3H11V4H10zM12,3H13V4H12zM13,3H14V4H13zM14,3H15V4H14zM16,3H17V4H16zM18,3H19V4H18zM19,3H20V4H19zM20,3H21V4H20zM21,3H22V4H21zM23,3H24V4H23zM25,3H26V4H25zM26,3H27V4H26zM27,3H28V4H27zM29,3H30V4H29zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM10,4H11V5H10zM11,4H12V5H11zM13,4H14V5H13zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM19,4H20V5H19zM20,4H21V5H20zM23,4H24V5H23zM25,4H26V5H25zM26,4H27V5H26zM27,4H28V5H27zM29,4H30V5H29zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM11,5H12V6H11zM12,5H13V6H12zM14,5H15V6H14zM15,5H16V6H15zM16,5H17V6H16zM17,5H18V6H17zM18,5H19V6H18zM19,5H20V6H19zM21,5H22V6H21zM23,5H24V6H23zM25,5H26V6H25zM26,5H27V6H26zM27,5H28V6H27zM29,5H30V6H29zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM11,6H12V7H11zM12,6H13V7H12zM14,6H15V7H14zM15,6H16V7H15zM19,6H20V7H19zM20,6H21V7H20zM23,6H24V7H23zM29,6H30V7H29zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM24,7H25V8H24zM25,7H26V8H25zM26,7H27V8H26zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM9,8H10V9H9zM11,8H12V9H11zM12,8H13V9H12zM15,8H16V9H15zM17,8H18V9H17zM18,8H19V9H18zM19,8H20V9H19zM21,8H22V9H21zM1,9H2V10H1zM5,9H6V10H5zM7,9H8V10H7zM8,9H9V10H8zM9,9H10V10H9zM12,9H13V10H12zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM17,9H18V10H17zM18,9H19V10H18zM20,9H21V10H20zM21,9H22V10H21zM22,9H23V10H22zM23,9H24V10H23zM24,9H25V10H24zM25,9H26V10H25zM26,9H27V10H26zM29,9H30V10H29zM3,10H4V11H3zM5,10H6V11H5zM8,10H9V11H8zM11,10H12V11H11zM16,10H17V11H16zM17,10H18V11H17zM22,10H23V11H22zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM26,10H27V11H26zM27,10H28V11H27zM28,10H29V11H28zM29,10H30V11H29zM1,11H2V12H1zM3,11H4V12H3zM6,11H7V12H6zM7,11H8V12H7zM8,11H9V12H8zM12,11H13V12H12zM14,11H15V12H14zM15,11H16V12H15zM16,11H17V12H16zM18,11H19V12H18zM19,11H20V12H19zM21,11H22V12H21zM22,11H23V12H22zM23,11H24V12H23zM29,11H30V12H29zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM9,12H10V13H9zM13,12H14V13H13zM14,12H15V13H14zM16,12H17V13H16zM17,12H18V13H17zM18,12H19V13H18zM21,12H22V13H21zM22,12H23V13H22zM24,12H25V13H24zM26,12H27V13H26zM28,12H29V13H28zM29,12H30V13H29zM2,13H3V14H2zM3,13H4V14H3zM6,13H7V14H6zM7,13H8V14H7zM9,13H10V14H9zM11,13H12V14H11zM12,13H13V14H12zM14,13H15V14H14zM18,13H19V14H18zM20,13H21V14H20zM21,13H22V14H21zM22,13H23V14H22zM28,13H29V14H28zM1,14H2V15H1zM3,14H4V15H3zM5,14H6V15H5zM6,14H7V15H6zM9,14H10V15H9zM13,14H14V15H13zM14,14H15V15H14zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM19,14H20V15H19zM22,14H23V15H22zM23,14H24V15H23zM24,14H25V15H24zM25,14H26V15H25zM26,14H27V15H26zM27,14H28V15H27zM28,14H29V15H28zM29,14H30V15H29zM1,15H2V16H1zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM7,15H8V16H7zM8,15H9V16H8zM11,15H12V16H11zM12,15H13V16H12zM16,15H17V16H16zM18,15H19V16H18zM22,15H23V16H22zM24,15H25V16H24zM26,15H27V16H26zM27,15H28V16H27zM29,15H30V16H29zM1,16H2V17H1zM5,16H6V17H5zM6,16H7V17H6zM8,16H9V17H8zM9,16H10V17H9zM10,16H11V17H10zM11,16H12V17H11zM13,16H14V17H13zM15,16H16V17H15zM17,16H18V17H17zM18,16H19V17H18zM21,16H22V17H21zM23,16H24V17H23zM28,16H29V17H28zM29,16H30V17H29zM3,17H4V18H3zM6,17H7V18H6zM7,17H8V18H7zM8,17H9V18H8zM10,17H11V18H10zM13,17H14V18H13zM14,17H15V18H14zM15,17H16V18H15zM18,17H19V18H18zM20,17H21V18H20zM21,17H22V18H21zM22,17H23V18H22zM24,17H25V18H24zM28,17H29V18H28zM1,18H2V19H1zM3,18H4V19H3zM4,18H5V19H4zM5,18H6V19H5zM8,18H9V19H8zM10,18H11V19H10zM11,18H12V19H11zM13,18H14V19H13zM16,18H17V19H16zM17,18H18V19H17zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM26,18H27V19H26zM28,18H29V19H28zM29,18H30V19H29zM3,19H4V20H3zM5,19H6V20H5zM7,19H8V20H7zM8,19H9V20H8zM12,19H13V20H12zM14,19H15V20H14zM15,19H16V20H15zM16,19H17V20H16zM18,19H19V20H18zM19,19H20V20H19zM21,19H22V20H21zM22,19H23V20H22zM23,19H24V20H23zM25,19H26V20H25zM27,19H28V20H27zM29,19H30V20H29zM3,20H4V21H3zM5,20H6V21H5zM6,20H7V21H6zM8,20H9V21H8zM9,20H10V21H9zM10,20H11V21H10zM13,20H14V21H13zM14,20H15V21H14zM18,20H19V21H18zM19,20H20V21H19zM21,20H22V21H21zM22,20H23V21H22zM25,20H26V21H25zM28,20H29V21H28zM29,20H30V21H29zM1,21H2V22H1zM2,21H3V22H2zM4,21H5V22H4zM5,21H6V22H5zM7,21H8V22H7zM8,21H9V22H8zM11,21H12V22H11zM12,21H13V22H12zM14,21H15V22H14zM16,21H17V22H16zM18,21H19V22H18zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM24,21H25V22H24zM25,21H26V22H25zM26,21H27V22H26zM29,21H30V22H29zM9,22H10V23H9zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM15,22H16V23H15zM16,22H17V23H16zM19,22H20V23H19zM21,22H22V23H21zM25,22H26V23H25zM29,22H30V23H29zM1,23H2V24H1zM2,23H3V24H2zM3,23H4V24H3zM4,23H5V24H4zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM9,23H10V24H9zM11,23H12V24H11zM16,23H17V24H16zM20,23H21V24H20zM21,23H22V24H21zM23,23H24V24H23zM25,23H26V24H25zM26,23H27V24H26zM27,23H28V24H27zM29,23H30V24H29zM1,24H2V25H1zM7,24H8V25H7zM10,24H11V25H10zM11,24H12V25H11zM12,24H13V25H12zM15,24H16V25H15zM18,24H19V25H18zM20,24H21V25H20zM21,24H22V25H21zM25,24H26V25H25zM28,24H29V25H28zM29,24H30V25H29zM1,25H2V26H1zM3,25H4V26H3zM4,25H5V26H4zM5,25H6V26H5zM7,25H8V26H7zM9,25H10V26H9zM11,25H12V26H11zM12,25H13V26H12zM13,25H14V26H13zM14,25H15V26H14zM15,25H16V26H15zM16,25H17V26H16zM18,25H19V26H18zM19,25H20V26H19zM20,25H21V26H20zM21,25H22V26H21zM22,25H23V26H22zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM28,25H29V26H28zM1,26H2V27H1zM3,26H4V27H3zM4,26H5V27H4zM5,26H6V27H5zM7,26H8V27H7zM10,26H11V27H10zM11,26H12V27H11zM16,26H17V27H16zM17,26H18V27H17zM18,26H19V27H18zM19,26H20V27H19zM20,26H21V27H20zM22,26H23V27H22zM29,26H30V27H29zM1,27H2V28H1zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM7,27H8V28H7zM10,27H11V28H10zM14,27H15V28H14zM16,27H17V28H16zM19,27H20V28H19zM21,27H22V28H21zM26,27H27V28H26zM27,27H28V28H27zM28,27H29V28H28zM29,27H30V28H29zM1,28H2V29H1zM7,28H8V29H7zM11,28H12V29H11zM12,28H13V29H12zM14,28H15V29H14zM16,28H17V29H16zM17,28H18V29H17zM18,28H19V29H18zM21,28H22V29H21zM22,28H23V29H22zM24,28H25V29H24zM25,28H26V29H25zM26,28H27V29H26zM28,28H29V29H28zM29,28H30V29H29zM1,29H2V30H1zM2,29H3V30H2zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM6,29H7V30H6zM7,29H8V30H7zM9,29H10V30H9zM11,29H12V30H11zM13,29H14V30H13zM15,29H16V30H15zM16,29H17V30H16zM18,29H19V30H18zM21,29H22V30H21zM22,29H23V30H22zM24,29H25V30H24zM26,29H27V30H26zM28,29H29V30H28z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg><p>Scan to open this card</p></div>
+
+    <h2>Services</h2>
+    <div class="links">
+      <a href="../#pricing"><span>Notary pricing &amp; travel</span><span>→</span></a>
+      <a href="../#facilities"><span>Nursing homes &amp; care facilities</span><span>→</span></a>
+      <a href="../#career"><span>Resumes &amp; career help</span><span>→</span></a>
+      <a href="../#design"><span>Flyers &amp; event design</span><span>→</span></a>
+    </div>
+
+    <h2>Find me on</h2>
+    <div class="links">
+      <a href="https://www.yelp.com/biz/notary-by-judee-davie" target="_blank" rel="noopener"><span>Yelp reviews</span><span>↗</span></a>
+      <a href="https://www.thumbtack.com/fl/fort-lauderdale/notary-public/notarybyjudee/service/573778643316006946" target="_blank" rel="noopener"><span>Thumbtack</span><span>↗</span></a>
+      <a href="https://notary.snapdocs.com/notary-public/florida/fort-lauderdale/judee-bathard" target="_blank" rel="noopener"><span>Snapdocs</span><span>↗</span></a>
+      <a href="https://www.signingagent.com/profile/161544835" target="_blank" rel="noopener"><span>SigningAgent.com</span><span>↗</span></a>
+    </div>
+
+    <p class="foot">Florida Commissioned Notary Public · Bonded &amp; insured<br>Weekends 5am–11am &amp; 5pm–8pm · Weekday evenings by request</p>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const PHONE = "+19548815344";
+  const MAIL = ["NotarybyJudee","gmail.com"].join("@");
+  const CARD_URL = "https://notarybyjudee.github.io/card/";
+  const PHOTO = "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";
+  const $ = id => document.getElementById(id);
+  const toast = msg => { const t = $("toast"); t.textContent = msg; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200); };
+
+  $("mailLink").href = "mailto:" + MAIL;
+
+  $("saveContact").addEventListener("click", () => {
+    const v = [
+      "BEGIN:VCARD", "VERSION:3.0",
+      "N:;Judee;;;", "FN:Judee",
+      "ORG:Notary by Judee",
+      "TITLE:Mobile & Online Notary · Loan Signing Agent · HR Professional",
+      "TEL;TYPE=CELL,VOICE:" + PHONE,
+      "EMAIL;TYPE=INTERNET:" + MAIL,
+      "URL:https://notarybyjudee.github.io",
+      "ADR;TYPE=WORK:;;;Davie;FL;33314;USA",
+      "NOTE:Mobile & online notary serving Broward & Palm Beach County. Resumes, career help and event design too.",
+      "PHOTO;ENCODING=b;TYPE=JPEG:" + PHOTO,
+      "END:VCARD"
+    ].join("\r\n");
+    const blob = new Blob([v], { type: "text/vcard" });
+    const a = document.createElement("a");
+    a.href = window.URL.createObjectURL(blob);
+    a.download = "Judee - Notary by Judee.vcf";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Opening contact… tap Save / Add");
+  });
+
+  $("shareBtn").addEventListener("click", async () => {
+    const data = { title: "Notary by Judee", text: "Judee, mobile & online notary, resumes and event design:", url: CARD_URL };
+    try {
+      if (navigator.share) { await navigator.share(data); return; }
+      await navigator.clipboard.writeText(CARD_URL); toast("Link copied!");
+    } catch (e) {
+      if (e && e.name === "AbortError") return;
+      toast("Copy this link: " + CARD_URL);
+    }
+  });
+
+  $("qrBtn").addEventListener("click", () => {
+    const box = $("qrBox"), open = box.classList.toggle("show");
+    $("qrBtn").setAttribute("aria-expanded", open);
+    $("qrBtn").lastChild.textContent = open ? "Hide QR code" : "Show QR code";
+    if (open) box.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+})();
+</script>
+</body>
+</html>
