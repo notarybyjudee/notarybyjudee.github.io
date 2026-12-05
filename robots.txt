@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://notarybyjudee.github.io/sitemap.xml
+Sitemap: https://notarybyjudee.pages.dev/sitemap.xml
