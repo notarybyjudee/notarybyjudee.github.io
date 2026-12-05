@@ -250,7 +250,10 @@ const BUSINESS = {
     { id:"d-cards",   career:true, group:"design", name:"Business Cards & Branding", price:75,  per:"starting at",
       desc:"Business card design, plus matching colors and a simple logo-style mark for small businesses." },
     { id:"d-package", career:true, group:"design", name:"Event Marketing Package",   price:135, per:"package",
-      desc:"Flyer + invitation + 3 social media graphics, all in one matching look. Save $20 and look polished everywhere.", featured:true }
+      desc:"Flyer + invitation + 3 social media graphics, all in one matching look. Save $20 and look polished everywhere.", featured:true },
+
+    // CATCH-ALL: price 0 shows "Custom quote"
+    { id:"other", career:true, group:"other", name:"Something else / not sure", price:0, per:"quote", desc:"" }
   ],
 
   // Travel zones, measured from Davie 33314
@@ -446,6 +449,7 @@ const BUSINESS = {
     <div class="wrap">
       <span class="kicker">Let's get it done</span>
       <h2>Request an appointment</h2>
+      <p class="sans" style="margin:-2px 0 10px;color:var(--muted)">Don't see what you need? Choose <a href="#book" class="pickSvc" data-svc="other">"Something else / not sure"</a> and tell me about it.</p>
       <p class="lead sans">Fill this in and send it by email or text. I'll reach out to confirm your time and total. Every signer needs a current government-issued photo ID. Please don't sign your document before we meet.</p>
       <div id="bookingArea" class="sans"></div>
     </div>
@@ -525,7 +529,7 @@ const BUSINESS = {
       <p>${s.desc}</p>
     </div>`).join("");
 
-  $("careerGrid").innerHTML = B.services.filter(s => s.career && s.group !== "design").map(s => `
+  $("careerGrid").innerHTML = B.services.filter(s => s.career && !s.group).map(s => `
     <div class="card${s.featured ? " featured" : ""}">
       <h3>${s.name}</h3>
       <div class="price">${s.per === "starting at" ? "<small>from</small> " : ""}${money(s.price)} <small>${s.per === "starting at" ? "" : s.per}</small></div>
@@ -556,7 +560,7 @@ const BUSINESS = {
       <div><label for="fEmail">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="fEmail" type="email" autocomplete="email"></div>
       <input type="text" id="fHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="row">
-        <div><label for="fSvc">Service</label><select id="fSvc"><optgroup label="Notary">${B.services.filter(s => !s.career).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Resume &amp; career">${B.services.filter(s => s.career && s.group !== "design").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Flyers &amp; event design">${B.services.filter(s => s.group === "design").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup></select></div>
+        <div><label for="fSvc">Service</label><select id="fSvc"><optgroup label="Notary">${B.services.filter(s => !s.career).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Resume &amp; career">${B.services.filter(s => s.career && !s.group).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Flyers &amp; event design">${B.services.filter(s => s.group === "design").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Other"><option value="other">Something else / not sure</option></optgroup></select></div>
         <div id="stampsBox"><label for="fStamps">Number of notarized signatures</label><input id="fStamps" type="number" min="1" value="1"></div>
       </div>
       <div id="zoneBox"><label for="fZone">Where should I meet you?</label>
@@ -599,9 +603,16 @@ const BUSINESS = {
     const lines = [];
 
     const career = !!s.career;
+    $("fNotes").placeholder = s.id === "other" ? "Tell me what you need help with. Notary, paperwork, resumes, design, anything." : "e.g. Power of attorney, 2 signers, at a nursing home";
+    $("fNotes").required = s.id === "other";
     $("notaryOnly").classList.toggle("hidden", career);
     if (career) {
       $("stampsBox").classList.add("hidden"); $("zoneBox").classList.add("hidden");
+      if (s.id === "other") {
+        $("est").textContent = "Custom quote";
+        $("estList").innerHTML = "<li>Tell me what you need in the notes and I'll send you a price.</li>";
+        return { s, z, stamps, wit: 0, lines: [], total: 0, quote: true };
+      }
       const cl = [[s.name + (s.per === "starting at" ? " (starting price)" : ""), s.price]];
       $("est").textContent = money(s.price);
       $("estList").innerHTML = cl.map(l => `<li>${l[0]}: ${money(l[1])}</li>`).join("");
@@ -654,7 +665,7 @@ const BUSINESS = {
       "Witnesses": r.s.career ? "n/a" : r.wit,
       "Extras": r.s.career ? "none" : (extras.join(", ") || "none"),
       "Notes": $("fNotes").value,
-      "Estimated total": money(r.total)
+      "Estimated total": r.quote ? "Custom quote needed" : money(r.total)
     };
     const textBody = "Hi Judee, I just sent an appointment request on your website.\n"
       + Object.entries(fields).filter(([k,v]) => v !== "n/a" && v !== "none" && v !== "").map(([k,v]) => k + ": " + v).join("\n");
