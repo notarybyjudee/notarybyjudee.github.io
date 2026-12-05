@@ -232,7 +232,21 @@ const BUSINESS = {
     { id:"c-consult", career:true, name:"HR Career Consultation",    price:60,  per:"per hour",
       desc:"Job search strategy, interview practice, salary questions or workplace concerns, from an HR professional's point of view." },
     { id:"c-bundle",  career:true, name:"Career Starter Bundle",     price:225, per:"bundle",
-      desc:"Resume writing + cover letter + LinkedIn makeover. Save $50.", featured:true }
+      desc:"Resume writing + cover letter + LinkedIn makeover. Save $50.", featured:true },
+
+    // DESIGN SERVICES. Delivered digitally (print-ready PDF + images). group:"design" puts them in their own section.
+    { id:"d-flyer",   career:true, group:"design", name:"Event Flyer",               price:60,  per:"starting at",
+      desc:"An eye-catching flyer for your party, church event, fundraiser or business. Print-ready PDF plus a version for social media. 2 rounds of changes." },
+    { id:"d-invite",  career:true, group:"design", name:"Invitation",                price:45,  per:"starting at",
+      desc:"Birthdays, showers, weddings, reunions and grand openings. Digital to text or email, and print-ready." },
+    { id:"d-social",  career:true, group:"design", name:"Social Media Graphics",     price:50,  per:"set of 3",
+      desc:"Matching posts and stories for Instagram and Facebook to promote your event or business." },
+    { id:"d-program", career:true, group:"design", name:"Program, Menu or Booklet",  price:75,  per:"starting at",
+      desc:"Event programs, menus, obituary programs and info sheets, designed and laid out for printing." },
+    { id:"d-cards",   career:true, group:"design", name:"Business Cards & Branding", price:75,  per:"starting at",
+      desc:"Business card design, plus matching colors and a simple logo-style mark for small businesses." },
+    { id:"d-package", career:true, group:"design", name:"Event Marketing Package",   price:135, per:"package",
+      desc:"Flyer + invitation + 3 social media graphics, all in one matching look. Save $20 and look polished everywhere.", featured:true }
   ],
 
   // Travel zones, measured from Davie 33314
@@ -270,6 +284,7 @@ const BUSINESS = {
       <a class="link" href="#about">About</a>
       <a class="link" href="#facilities">Facilities</a>
       <a class="link" href="#career">Resumes</a>
+      <a class="link" href="#design">Design</a>
       <a class="link" href="#faq">FAQ</a>
       <a class="btn" href="#book" style="margin-left:20px;padding:9px 16px">Request</a>
     </nav>
@@ -372,7 +387,7 @@ const BUSINESS = {
         <span class="kicker">Nice to meet you</span>
         <h2 style="margin-bottom:18px">A notary who actually cares</h2>
         <p>I started Notary by Judee because signing important papers shouldn't feel scary or rushed. My background is in healthcare, so I'm at home at a bedside, patient with seniors, and gentle with families going through a hard moment.</p>
-        <p>I'm also a real estate professional and loan signing agent, so I know closings inside and out. And when you can't meet in person, I can notarize online by video. As an HR professional, I also help people land their next job with resumes, cover letters and career coaching.</p>
+        <p>I'm also a real estate professional and loan signing agent, so I know closings inside and out. And when you can't meet in person, I can notarize online by video. As an HR professional, I also help people land their next job with resumes, cover letters and career coaching. And for fun, I design flyers and invitations that make events shine.</p>
         <p>A power of attorney at a nursing home, a refinance at your kitchen table, or a quick video notarization from your couch: I'll show up on time, explain what to expect, and make it easy.</p>
         <span class="sig">— Judee</span>
       </div>
@@ -386,6 +401,16 @@ const BUSINESS = {
       <p class="lead sans">I'm also an HR professional, and I know what hiring managers look for. I can help you get noticed and feel ready. All sessions are by phone or video, so you can meet from anywhere.</p>
       <div class="grid sans" id="careerGrid"></div>
       <p class="note sans">Prices are starting points. I'll confirm a quote after a quick chat about what you need.</p>
+    </div>
+  </section>
+
+  <section id="design" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <span class="kicker">Let's make it pretty</span>
+      <h2>Flyers &amp; event design</h2>
+      <p class="lead sans">I love designing flyers and marketing pieces that get people excited to show up. Tell me about your event by phone or video, and I'll send you files that are ready to print, text or post.</p>
+      <div class="grid sans" id="designGrid"></div>
+      <p class="note sans">Prices are starting points and include 2 rounds of changes. Printing is not included, but I'm happy to recommend a printer. In the request form, put your event date and details in the notes.</p>
     </div>
   </section>
 
@@ -489,7 +514,14 @@ const BUSINESS = {
       <p>${s.desc}</p>
     </div>`).join("");
 
-  $("careerGrid").innerHTML = B.services.filter(s => s.career).map(s => `
+  $("careerGrid").innerHTML = B.services.filter(s => s.career && s.group !== "design").map(s => `
+    <div class="card${s.featured ? " featured" : ""}">
+      <h3>${s.name}</h3>
+      <div class="price">${s.per === "starting at" ? "<small>from</small> " : ""}${money(s.price)} <small>${s.per === "starting at" ? "" : s.per}</small></div>
+      <p>${s.desc}</p>
+      <p style="margin-top:10px"><a href="#book" data-svc="${s.id}" class="pickSvc">Request this →</a></p>
+    </div>`).join("");
+  $("designGrid").innerHTML = B.services.filter(s => s.group === "design").map(s => `
     <div class="card${s.featured ? " featured" : ""}">
       <h3>${s.name}</h3>
       <div class="price">${s.per === "starting at" ? "<small>from</small> " : ""}${money(s.price)} <small>${s.per === "starting at" ? "" : s.per}</small></div>
@@ -513,7 +545,7 @@ const BUSINESS = {
       <div><label for="fEmail">Email <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="fEmail" type="email" autocomplete="email"></div>
       <input type="text" id="fHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
       <div class="row">
-        <div><label for="fSvc">Service</label><select id="fSvc"><optgroup label="Notary">${B.services.filter(s => !s.career).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Resume &amp; career">${B.services.filter(s => s.career).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup></select></div>
+        <div><label for="fSvc">Service</label><select id="fSvc"><optgroup label="Notary">${B.services.filter(s => !s.career).map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Resume &amp; career">${B.services.filter(s => s.career && s.group !== "design").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup><optgroup label="Flyers &amp; event design">${B.services.filter(s => s.group === "design").map(s => `<option value="${s.id}">${s.name}</option>`).join("")}</optgroup></select></div>
         <div id="stampsBox"><label for="fStamps">Number of notarized signatures</label><input id="fStamps" type="number" min="1" value="1"></div>
       </div>
       <div id="zoneBox"><label for="fZone">Where should I meet you?</label>
