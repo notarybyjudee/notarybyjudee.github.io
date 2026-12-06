@@ -35,7 +35,52 @@
   if ((pays.length || D.zelle) && has("deposit")) {
     $("deposit").classList.remove("hidden");
     const zbtn = D.zelle ? `<button type="button" class="btn" id="zelleCopy">Copy Zelle email</button>` : "";
-    $("payButtons").innerHTML = zbtn + pays.map(([k,t],i) => `<a class="btn${(i || D.zelle) ? " ghost" : ""}" href="${D[k]}" target="_blank" rel="noopener">${k === "venmo" ? "Pay with Venmo" : t}</a>`).join("");
+    $("payButtons").innerHTML = zbtn + pays.map(([k,t],i) => k === "square"
+      ? `<button type="button" class="btn${(i || D.zelle) ? " ghost" : ""}" id="cardOpen">${t}</button>`
+      : `<a class="btn${(i || D.zelle) ? " ghost" : ""}" href="${D[k]}" target="_blank" rel="noopener">${k === "venmo" ? "Pay with Venmo" : t}</a>`).join("");
+    if (D.square && has("cardForm")) {
+      $("cardForm").innerHTML = `
+        <form id="cardF" novalidate>
+          <p class="reqnote sans">Tell me who the payment is from, then you'll go to Square's secure card page. <span class="req" aria-hidden="true">*</span> Required</p>
+          <div class="row">
+            <div><label for="cName">Full name <span class="req" aria-hidden="true">*</span></label><input id="cName" autocomplete="name" required></div>
+            <div><label for="cPhone">Phone <span class="req" aria-hidden="true">*</span></label><input id="cPhone" type="tel" autocomplete="tel" required></div>
+          </div>
+          <div class="row">
+            <div><label for="cEmail">Email for your receipt</label><input id="cEmail" type="email" autocomplete="email"></div>
+            <div><label for="cDate">Appointment date</label><input id="cDate" type="date"></div>
+          </div>
+          <div class="row">
+            <div><label for="cAmt">Amount you're paying <span class="req" aria-hidden="true">*</span></label><input id="cAmt" inputmode="decimal" placeholder="$25.00" required></div>
+            <div><label for="cFor">What it's for</label><select id="cFor"><option>Deposit</option><option>Balance</option><option>Full payment</option><option>Other</option></select></div>
+          </div>
+          <div><label for="cNote">Note (optional)</label><textarea id="cNote" placeholder="Anything I should know, e.g. invoice number or who you're paying for"></textarea></div>
+          <input type="text" id="cHoney" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <p class="note sans" id="cMsg" role="status"></p>
+          <div class="sendrow"><button type="submit" class="btn" id="cGo">Continue to card payment</button><button type="button" class="btn ghost" id="cCancel">Cancel</button></div>
+        </form>`;
+      $("cardOpen").addEventListener("click", () => { $("cardForm").classList.remove("hidden"); $("cName").focus(); });
+      $("cCancel").addEventListener("click", () => $("cardForm").classList.add("hidden"));
+      $("cardF").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const miss = [["cName","your name"],["cPhone","your phone"],["cAmt","the amount"]].filter(([id]) => !$(id).value.trim());
+        if (miss.length) { $("cMsg").textContent = "Please add " + miss.map(m => m[1]).join(", ") + "."; $(miss[0][0]).focus(); return; }
+        if ($("cHoney").value) return;
+        const win = window.open("about:blank", "_blank");
+        $("cGo").disabled = true; $("cGo").textContent = "Opening card payment…";
+        const f = { "Name": $("cName").value, "Phone": $("cPhone").value, "Email": $("cEmail").value || "(not given)",
+          "Appointment date": $("cDate").value || "(not given)", "Amount": $("cAmt").value, "Paying for": $("cFor").value, "Note": $("cNote").value || "(none)" };
+        try {
+          if (B.web3formsKey) await fetch("https://api.web3forms.com/submit", { method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(Object.assign({ access_key: B.web3formsKey, subject: "Card payment coming: " + f.Name + " (" + f.Amount + ")",
+              from_name: "Notary by Judee website", replyto: $("cEmail").value || undefined }, f)) });
+        } catch (err) { console.warn("Card payment note not sent", err); }
+        if (win) win.location.href = D.square; else location.href = D.square;
+        $("cGo").disabled = false; $("cGo").textContent = "Continue to card payment";
+        $("cMsg").textContent = "Thanks! Square's payment page opened in a new tab. Enter " + f.Amount + " there to finish.";
+      });
+    }
     $("payNote").innerHTML = `Suggested deposit: <strong>${money(D.amount)}</strong>.`
       + (D.zelle ? ` Pay with Zelle in your bank's app, sent to <strong>${D.zelle}</strong>.` : "")
       + (D.venmo ? ` Or use Venmo: <strong>@notarybyjudee</strong>.` : "")
