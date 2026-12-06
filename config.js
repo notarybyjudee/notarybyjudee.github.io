@@ -101,7 +101,7 @@ const BUSINESS = {
     square:  "",     // Square payment link, e.g. "https://square.link/u/..."
     paypal:  "",     // e.g. "https://paypal.me/yourname"
     cashapp: "",     // e.g. "https://cash.app/$YourCashtag"
-    venmo:   "",     // e.g. "https://venmo.com/u/YourName"
+    venmo:   "https://venmo.com/u/notarybyjudee",     // Venmo business profile @notarybyjudee
     zelle:   "NotarybyJudee@gmail.com"   // shown as text (Zelle has no link). Set to "" to hide.
   },
 

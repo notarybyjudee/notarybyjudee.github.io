@@ -34,10 +34,11 @@
   const pays = [["square","Pay by card (Square)"],["paypal","PayPal"],["cashapp","Cash App"],["venmo","Venmo"]].filter(([k]) => D[k]);
   if ((pays.length || D.zelle) && has("deposit")) {
     $("deposit").classList.remove("hidden");
-    const zbtn = D.zelle ? `<button type="button" class="btn${pays.length ? " ghost" : ""}" id="zelleCopy">Copy Zelle email</button>` : "";
-    $("payButtons").innerHTML = pays.map(([k,t],i) => `<a class="btn${i ? " ghost" : ""}" href="${D[k]}" target="_blank" rel="noopener">${t}</a>`).join("") + zbtn;
+    const zbtn = D.zelle ? `<button type="button" class="btn" id="zelleCopy">Copy Zelle email</button>` : "";
+    $("payButtons").innerHTML = zbtn + pays.map(([k,t],i) => `<a class="btn${(i || D.zelle) ? " ghost" : ""}" href="${D[k]}" target="_blank" rel="noopener">${k === "venmo" ? "Pay with Venmo" : t}</a>`).join("");
     $("payNote").innerHTML = `Suggested deposit: <strong>${money(D.amount)}</strong>.`
       + (D.zelle ? ` Pay with Zelle in your bank's app, sent to <strong>${D.zelle}</strong>.` : "")
+      + (D.venmo ? ` Or use Venmo: <strong>@notarybyjudee</strong>.` : "")
       + " Put your name and appointment date in the payment note. Deposits are refunded if you cancel at least 2 hours ahead.";
     if (has("zelleCopy")) $("zelleCopy").addEventListener("click", () => {
       const done = () => { $("zelleCopy").textContent = "Copied ✓"; setTimeout(() => $("zelleCopy").textContent = "Copy Zelle email", 2000); };
