@@ -50,8 +50,9 @@
   if (has("priceGrid")) $("priceGrid").innerHTML = B.services.filter(s => !s.career).map(s => `
     <div class="card${s.featured ? " featured" : ""}">
       <h3>${s.name}</h3>
-      <div class="price">${money(s.price)} <small>${s.per}</small></div>
+      <div class="price">${s.quote ? "<small>Price by quote</small>" : money(s.price) + " <small>" + s.per + "</small>"}</div>
       <p>${s.desc}</p>
+      ${s.quote ? `<p style="margin-top:10px"><a href="#book" data-svc="${s.id}" class="pickSvc">Request a quote →</a></p>` : ""}
     </div>`).join("");
 
   if (has("careerGrid")) $("careerGrid").innerHTML = B.services.filter(s => s.career && !s.group).map(s => `
@@ -181,6 +182,12 @@
       return { s, z, stamps, wit: 0, lines: cl, total: s.price };
     }
     $("whereBox").classList.remove("hidden");
+    if (s.quote) {
+      $("stampsBox").classList.add("hidden"); $("zoneBox").classList.add("hidden");
+      $("est").textContent = "Custom quote";
+      $("estList").innerHTML = "<li>$10 per notarized signature (Florida limit) plus a jail visit fee. I'll confirm your total after checking the facility's rules.</li>";
+      return { s, z, stamps, wit, lines: [], total: 0, quote: true };
+    }
     const needsStamps = ["meet","mobile","ron"].includes(s.id);
     $("stampsBox").classList.toggle("hidden", !needsStamps);
     $("zoneBox").classList.toggle("hidden", s.id === "meet" || s.id === "ron");

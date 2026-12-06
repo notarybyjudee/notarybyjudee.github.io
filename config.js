@@ -39,6 +39,9 @@ const BUSINESS = {
       desc:"Notarize by secure video from anywhere, through Proof. No travel, no printing. Florida limit: $25." },
     { id:"loan",    name:"Loan Signing",         price:150, per:"per package", travel:"far",
       desc:"Experienced loan signing agent. Refinance, purchase, HELOC and seller packages. Printing and Zone 1–2 travel included." },
+    { id:"jail",    name:"Jail & Detention Notary", quote:true, per:"by quote", travel:false,
+      desc:"Powers of attorney, affidavits and other documents for someone in a Broward or Palm Beach County jail. I follow each facility's rules, and Florida law lets a deputy confirm identity when the jail holds the ID. $10 per signature plus a jail visit fee.",
+      hint:"Tell me the person's full name, which jail (and booking number if you have it), the document and when you need it." },
     { id:"wedding", name:"Wedding Ceremony",     price:30,  per:"ceremony",   travel:true,
       desc:"Simple, heartfelt ceremonies (Florida marriage license required). Travel by zone." },
 
