@@ -31,7 +31,7 @@
   if (P.googleReview && has("footLinks")) $("footLinks").innerHTML += `<br><a class="review-link" href="${P.googleReview}" target="_blank" rel="noopener">★ Leave a Google review</a>`;
   if (plinks.length && has("profileLinks")) $("profileLinks").innerHTML = '<a href="#book">Send a signing order →</a><br>Verified on: ' + plinks.join(" · ");
   const D = B.deposit || {};
-  const pays = [["square","Pay by card (Square)"],["paypal","PayPal"],["cashapp","Cash App"],["venmo","Venmo"]].filter(([k]) => D[k]);
+  const pays = [["square","Pay by card"],["paypal","PayPal"],["cashapp","Cash App"],["venmo","Venmo"]].filter(([k]) => D[k]);
   if ((pays.length || D.zelle) && has("deposit")) {
     $("deposit").classList.remove("hidden");
     const zbtn = D.zelle ? `<button type="button" class="btn" id="zelleCopy">Copy Zelle email</button>` : "";

@@ -98,7 +98,7 @@ const BUSINESS = {
   // DEPOSITS: paste your payment links. The deposit section stays hidden until at least one is filled in.
   deposit: {
     amount:  25,     // suggested deposit shown to clients
-    square:  "",     // Square payment link, e.g. "https://square.link/u/..."
+    square:  "https://square.link/u/ADowbTih",     // Square payment link (any amount: deposit or balance)
     paypal:  "",     // e.g. "https://paypal.me/yourname"
     cashapp: "",     // e.g. "https://cash.app/$YourCashtag"
     venmo:   "https://venmo.com/u/notarybyjudee",     // Venmo business profile @notarybyjudee
