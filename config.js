@@ -40,7 +40,7 @@ const BUSINESS = {
     { id:"loan",    name:"Loan Signing",         price:150, per:"per package", travel:"far",
       desc:"Experienced loan signing agent. Refinance, purchase, HELOC and seller packages. Printing and Zone 1–2 travel included." },
     { id:"jail",    name:"Jail & Detention Notary", quote:true, price:150, per:"starting at", travel:false,
-      desc:"Powers of attorney, affidavits and other documents for someone in a Broward or Palm Beach County jail. I follow each facility's rules, and Florida law lets a deputy confirm identity when the jail holds the ID. Broward jails: $150 including the first signature, $10 each additional signature. Palm Beach jails by quote.",
+      desc:"Powers of attorney, affidavits and other documents for someone in a Broward or Palm Beach County jail. Broward: $150 includes the first signature, $10 each additional. Palm Beach by quote.",
       hint:"Tell me the person's full name, which jail (and booking number if you have it), the document and when you need it." },
     { id:"wedding", name:"Wedding Ceremony",     price:30,  per:"ceremony",   travel:true,
       desc:"Simple, heartfelt ceremonies (Florida marriage license required). Travel by zone." },
