@@ -133,7 +133,6 @@
         <button class="btn" type="submit" id="sendBtn">Send my request</button>
       </div>
       <p class="note" id="sendRowNote" style="color:var(--coral)"></p>
-      <p class="note privacy">Your details are only used to reply to your request. They are never sold or shared.</p>
       <p class="note">Your information is used only to schedule and complete your appointment. It is never sold or shared. Your request isn't booked until I confirm. Final price is confirmed before the appointment.</p>
     </form>`;
 
