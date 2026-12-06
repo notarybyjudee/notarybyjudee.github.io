@@ -6,7 +6,9 @@
   const $ = id => document.getElementById(id);
   const has = id => !!$(id);
   const PAGE = document.body.dataset.page || "notary";   // "notary" | "career" | "design"
-  const inPage = s => PAGE === "notary" ? (!s.career || s.cat === "notary" || s.id === "other")
+  const NOTARYISH = PAGE === "notary" || PAGE === "extra";
+  const inPage = s => PAGE === "notary" ? ((!s.career && s.group !== "extra") || s.cat === "notary" || s.id === "other")
+                    : PAGE === "extra" ? (s.group === "extra" || s.id === "other")
                     : PAGE === "career" ? ((s.career && !s.group) || s.cat === "career")
                     : (s.group === "design" || s.cat === "design");
 
@@ -93,12 +95,20 @@
   if (has("faqHours")) $("faqHours").textContent = B.hours.join(" · ") + ". Other times may be possible; just ask.";
 
   // Pricing cards
-  if (has("priceGrid")) $("priceGrid").innerHTML = B.services.filter(s => !s.career).map(s => `
+  if (has("priceGrid")) $("priceGrid").innerHTML = B.services.filter(s => !s.career && s.group !== "extra").map(s => `
     <div class="card${s.featured ? " featured" : ""}">
       <h3>${s.name}</h3>
       <div class="price">${s.quote ? (s.price ? "<small>from</small> " + money(s.price) : "<small>Price by quote</small>") : money(s.price) + " <small>" + s.per + "</small>"}</div>
       <p>${s.desc}</p>
       ${s.quote ? `<p style="margin-top:10px"><a href="#book" data-svc="${s.id}" class="pickSvc">Request a quote →</a></p>` : ""}
+    </div>`).join("");
+
+  if (has("extraGrid")) $("extraGrid").innerHTML = B.services.filter(s => s.group === "extra").map(s => `
+    <div class="card${s.featured ? " featured" : ""}">
+      <h3>${s.name}</h3>
+      <div class="price">${s.quote ? "<small>from</small> " + money(s.price) : money(s.price) + " <small>" + s.per + "</small>"}</div>
+      <p>${s.desc}</p>
+      <p style="margin-top:10px"><a href="#book" data-svc="${s.id}" class="pickSvc">Request this →</a></p>
     </div>`).join("");
 
   if (has("careerGrid")) $("careerGrid").innerHTML = B.services.filter(s => s.career && !s.group).map(s => `
@@ -154,12 +164,12 @@
       </div>
       <div id="whereBox"><label for="fWhere">Address or city</label><input id="fWhere" placeholder="Street address, or city if you're not sure yet"></div>
       <div class="row">
-        <div><label for="fDate">${PAGE === "notary" ? "Preferred date" : "Best day for a call"} <span class="req" aria-hidden="true">*</span></label><input id="fDate" aria-required="true" type="date" required></div>
+        <div><label for="fDate">${NOTARYISH ? "Preferred date" : "Best day for a call"} <span class="req" aria-hidden="true">*</span></label><input id="fDate" aria-required="true" type="date" required></div>
         <div><label for="fTime">Preferred time</label>
           <select id="fTime">
-            <option>${PAGE === "notary" ? "Weekend morning" : "Morning"}</option>
-            <option>${PAGE === "notary" ? "Weekend afternoon or evening" : "Afternoon"}</option>
-            <option>${PAGE === "notary" ? "Weekday (by request)" : "Evening"}</option>
+            <option>${NOTARYISH ? "Weekend morning" : "Morning"}</option>
+            <option>${NOTARYISH ? "Weekend afternoon or evening" : "Afternoon"}</option>
+            <option>${NOTARYISH ? "Weekday (by request)" : "Evening"}</option>
             <option>Other time (I'll explain in notes)</option>
           </select></div>
       </div>
@@ -173,7 +183,7 @@
         ${B.extras.map(x => `<label class="check"><input type="checkbox" value="${x.id}" class="xtra"> ${x.name} (+${money(x.fee)})</label>`).join("")}
       </fieldset>
       </div>
-      <div><label for="fNotes">${PAGE === "notary" ? "Document type &amp; notes" : PAGE === "career" ? "Tell me about your goals" : "Tell me about your event or project"} <span id="notesReq" class="hidden"><span class="req" aria-hidden="true">*</span></span></label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers, at a nursing home"></textarea></div>
+      <div><label for="fNotes">${NOTARYISH ? "Document type &amp; notes" : PAGE === "career" ? "Tell me about your goals" : "Tell me about your event or project"} <span id="notesReq" class="hidden"><span class="req" aria-hidden="true">*</span></span></label><textarea id="fNotes" placeholder="e.g. Power of attorney, 2 signers, at a nursing home"></textarea></div>
       <div class="estimate">Estimated total: <strong id="est">$0</strong><ul id="estList"></ul></div>
       <div class="sendrow">
         <button class="btn" type="submit" id="sendBtn">Send my request</button>
@@ -213,7 +223,7 @@
     $("fNotes").required = !!s.quote;
     $("fNotes").setAttribute("aria-required", s.quote ? "true" : "false");
     $("notesReq").classList.toggle("hidden", !s.quote);
-    $("notaryOnly").classList.toggle("hidden", career);
+    $("notaryOnly").classList.toggle("hidden", career || s.group === "extra");
     if (career) {
       $("stampsBox").classList.add("hidden"); $("zoneBox").classList.add("hidden"); $("whereBox").classList.add("hidden");
       if (s.quote) {
@@ -293,7 +303,7 @@
       "Travel zone": $("zoneBox").classList.contains("hidden") ? "n/a" : (r.z ? r.z.name : "Outside usual area – quote travel"),
       "Address / city": r.s.career ? "n/a" : $("fWhere").value,
       "Preferred date": $("fDate").value,
-      "From page": PAGE === "notary" ? "Notary" : PAGE === "career" ? "Resumes & career" : "Design",
+      "From page": PAGE === "extra" ? "Weddings, apostille & I-9" : PAGE === "notary" ? "Notary" : PAGE === "career" ? "Resumes & career" : "Design",
       "Preferred time": $("fTime").value,
       "Witnesses": r.s.career ? "n/a" : r.wit,
       "Extras": r.s.career ? "none" : (extras.join(", ") || "none"),
@@ -307,7 +317,7 @@
     const btn = $("sendBtn"); btn.disabled = true; btn.textContent = "Sending…";
     let ok = false, serverMsg = "";
     try {
-      const subject = (PAGE === "notary" ? "New notary request: " : PAGE === "career" ? "New career services request: " : "New design request: ") + fields.Name + " (" + r.s.name + ", " + fields["Preferred date"] + ")";
+      const subject = (NOTARYISH ? "New notary request: " : PAGE === "career" ? "New career services request: " : "New design request: ") + fields.Name + " (" + r.s.name + ", " + fields["Preferred date"] + ")";
       const res = B.web3formsKey
         ? await fetch("https://api.web3forms.com/submit", {
             method: "POST",
