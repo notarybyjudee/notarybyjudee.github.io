@@ -230,7 +230,7 @@
     if (s.quote) {
       $("stampsBox").classList.add("hidden"); $("zoneBox").classList.add("hidden");
       $("est").textContent = s.price ? "From " + money(s.price) : "Custom quote";
-      $("estList").innerHTML = "<li>Broward jails: $150 including the first signature, then $10 per additional signature. Witnesses $25 each. Palm Beach jails are quoted. I'll confirm your total after checking the facility's rules.</li>";
+      $("estList").innerHTML = "<li>" + (s.estNote || "Tell me what you need in the notes and I'll confirm your price.") + "</li>";
       return { s, z, stamps, wit, lines: [], total: 0, quote: true };
     }
     const needsStamps = ["meet","mobile","ron"].includes(s.id);
