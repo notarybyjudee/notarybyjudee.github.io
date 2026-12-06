@@ -81,7 +81,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=20261205n">
+<link rel="stylesheet" href="site.css?v=20261205o">
 </head>
 <body data-page="notary">
 
@@ -203,14 +203,8 @@
   <section id="facilities" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
       <h2>For care facilities</h2>
-      <p class="lead sans">Social workers, administrators, discharge planners and admissions teams: keep a notary you can count on.</p>
-      <div class="grid sans">
-        <div><h3 style="font-size:1.05rem">On-call for residents &amp; families</h3><p style="color:var(--muted)">Bedside notarizations by appointment, including same-day visits when available.</p></div>
-        <div><h3 style="font-size:1.05rem">Witnesses provided</h3><p style="color:var(--muted)">I can bring qualified witnesses for documents that need them, so your staff don't have to step in.</p></div>
-        <div><h3 style="font-size:1.05rem">Healthcare-aware</h3><p style="color:var(--muted)">I'm comfortable working around care schedules, infection-control rules and residents with limited mobility.</p></div>
-        <div><h3 style="font-size:1.05rem">Standing facility rates</h3><p style="color:var(--muted)">Ask about simple billing and set rates for facilities that refer residents regularly.</p></div>
-      </div>
-      <div class="sendrow sans" style="margin-top:28px;max-width:640px">
+      <p class="lead sans">Social workers, administrators and discharge planners: I offer bedside notarizations, bring qualified witnesses, work around care schedules, and set standing rates for facilities that refer regularly.</p>
+      <div class="sendrow sans" style="margin-top:18px;max-width:640px">
         <a class="btn" href="connect/">Partner with me</a>
         <a class="btn ghost" id="facilityCall" href="#">Call 954-881-5344</a>
       </div>
@@ -290,7 +284,8 @@
     <div class="wrap">
       <span class="kicker">The fine print</span>
       <h2>Important disclosures</h2>
-      <p class="upl sans" style="margin-top:16px">I AM NOT AN ATTORNEY LICENSED TO PRACTICE LAW IN THE STATE OF FLORIDA, AND I MAY NOT GIVE LEGAL ADVICE OR ACCEPT FEES FOR LEGAL ADVICE.</p>
+      <p class="sans" style="color:var(--muted)">What a notary can and can't do, fees, online notarization and other details.</p>
+      <details id="discDetails" class="sans" style="margin-top:16px"><summary>View important disclosures</summary>
       <ul class="sans">
         <li><strong>What a notary does.</strong> A notarization confirms who signed a document and that they signed willingly. It does not make a document legal, valid or true, and I don't review documents for accuracy or legal effect.</li>
         <li><strong>No legal, tax, immigration or real estate advice.</strong> I can't choose, draft, fill in or explain the legal effect of documents. Please talk to an attorney or the office that asked for the document. My Realtor license is separate, and I don't act as a Realtor during notary appointments.</li>
@@ -304,6 +299,7 @@
         <li><strong>Credentials.</strong> Florida commissioned notary public, bonded as Florida requires, with $25,000 errors and omissions insurance.</li>
         <li><strong>Prices and availability</strong> on this site can change. Your confirmed quote is the price you pay.</li>
       </ul>
+      </details>
     </div>
   </section>
   <section id="more" style="background:var(--card);border-top:1px solid var(--line)">
@@ -332,8 +328,9 @@
   </div>
 </footer>
 
-<script src="config.js?v=20261205n"></script>
-<script src="zipzones.js?v=20261205n"></script>
-<script src="site.js?v=20261205n"></script>
+<script src="config.js?v=20261205o"></script>
+<script src="zipzones.js?v=20261205o"></script>
+<script>function openDisc(){var d=document.getElementById("discDetails");if(d)d.open=true}if(location.hash==="#disclosures")openDisc();document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href="#disclosures"]');if(a)openDisc()});</script>
+<script src="site.js?v=20261205o"></script>
 </body>
 </html>
