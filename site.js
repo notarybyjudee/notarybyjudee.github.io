@@ -168,9 +168,9 @@
         <div><label for="fDate">${NOTARYISH ? "Preferred date" : "Best day for a call"} <span class="req" aria-hidden="true">*</span></label><input id="fDate" aria-required="true" type="date" required></div>
         <div><label for="fTime">Preferred time</label>
           <select id="fTime">
-            <option>${NOTARYISH ? "Weekend morning" : "Morning"}</option>
-            <option>${NOTARYISH ? "Weekend afternoon or evening" : "Afternoon"}</option>
-            <option>${NOTARYISH ? "Weekday (by request)" : "Evening"}</option>
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
             <option>Other time (I'll explain in notes)</option>
           </select></div>
       </div>

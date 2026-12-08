@@ -8,7 +8,7 @@ const BUSINESS = {
   phone:      "954-881-5344",
   email:      "NotarybyJudee@gmail.com",
   instagram:  "https://www.instagram.com/notarybyjudee",
-  hours:      ["Weekends: 8am–8pm", "Weekdays: by request"],
+  hours:      ["By appointment, 7 days a week", "Evenings & weekends available"],
   commission: "Florida Commissioned Notary Public",
   // REQUEST FORM DELIVERY: paste your Web3Forms access key between the quotes
   // (get it free at web3forms.com, it arrives by email). Leave "" to use FormSubmit instead.
