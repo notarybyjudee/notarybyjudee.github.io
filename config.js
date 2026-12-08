@@ -7,6 +7,7 @@ const BUSINESS = {
   area:       "Based in Fort Lauderdale (33314), serving all of Broward and Palm Beach County",
   phone:      "954-881-5344",
   email:      "NotarybyJudee@gmail.com",
+  instagram:  "https://www.instagram.com/notarybyjudee",
   hours:      ["Weekends: 8am–8pm", "Weekdays: by request"],
   commission: "Florida Commissioned Notary Public",
   // REQUEST FORM DELIVERY: paste your Web3Forms access key between the quotes
