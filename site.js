@@ -31,7 +31,7 @@
   const rv = [["yelp","Yelp"],["thumbtack","Thumbtack"]].filter(([k]) => P[k]).map(([k,t]) => `<a href="${P[k]}" target="_blank" rel="noopener">${t} ↗</a>`);
   if (rv.length && has("footLinks")) $("footLinks").innerHTML = "Reviews: " + rv.join(" · ");
   if (P.googleReview && has("footLinks")) $("footLinks").innerHTML += `<br><a class="review-link" href="${P.googleReview}" target="_blank" rel="noopener">★ Leave a Google review</a>`;
-  document.querySelectorAll("footer .wrap > div:first-child").forEach(d => { d.insertAdjacentHTML("beforeend", `<br><a href="/areas/">Service areas: Fort Lauderdale, Davie &amp; Plantation</a>`); });
+  document.querySelectorAll("footer .wrap > div:first-child").forEach(d => { d.insertAdjacentHTML("beforeend", `<br><a href="/areas/">Service areas: Fort Lauderdale, Davie, Plantation, Dania Beach &amp; Hollywood</a>`); });
   if (B.instagram) document.querySelectorAll("footer .wrap > div:last-child").forEach(d => { d.insertAdjacentHTML("beforeend", `<br><a href="${B.instagram}" target="_blank" rel="noopener">Instagram @notarybyjudee</a>`); });
   if (plinks.length && has("profileLinks")) $("profileLinks").innerHTML = '<a href="#book">Send a signing order →</a><br>Verified on: ' + plinks.join(" · ");
   const D = B.deposit || {};
