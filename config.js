@@ -38,6 +38,8 @@ const BUSINESS = {
       desc:"I come to your home, office, hospital or care facility. Travel fee by zone plus $10 per stamp." },
     { id:"ron",     name:"Remote Online Notarization", price:25, per:"per notarization", travel:false,
       desc:"Notarize by secure video from anywhere, through Proof. No travel, no printing. Florida limit: $25." },
+    { id:"vin",     name:"Mobile VIN Verification", price:10, per:"+ travel", travel:true,
+      desc:"Out-of-state car? I verify the VIN in person on Florida form HSMV 82042 so you can get your Florida title. Vehicle POAs and bills of sale too." },
     { id:"loan",    name:"Loan Signing",         price:150, per:"per package", travel:"far",
       desc:"Experienced loan signing agent. Refinance, purchase, HELOC and seller packages. Printing and Zone 1–2 travel included." },
     { group:"extra", id:"wedding", name:"Wedding Ceremony",     price:30,  per:"ceremony",   travel:true,
